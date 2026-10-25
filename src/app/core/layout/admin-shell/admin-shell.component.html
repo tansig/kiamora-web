@@ -1,0 +1,48 @@
+<a class="skip-link" href="#km-admin-content">Skip to main content</a>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Administration">
+    <p class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span class="brand-name">KIAMORA</span>
+      <span class="brand-sub">Administration</span>
+    </p>
+
+    <nav class="nav" aria-label="Administration sections">
+      @for (item of primaryNav; track item.label) {
+        @if (item.enabled && item.route) {
+          <a class="nav-item" [routerLink]="item.route">{{ item.label }}</a>
+        } @else {
+          <button
+            type="button"
+            class="nav-item"
+            disabled
+            [title]="
+              'Arrives in a later milestone' + (item.superAdminOnly ? ' — super admin only' : '')
+            "
+          >
+            {{ item.label }}
+          </button>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-item" href="/" target="_blank" rel="noopener">View storefront</a>
+      <p class="profile" title="Authentication arrives in Milestone 2">
+        <span class="avatar" aria-hidden="true">?</span>
+        <span>[CONTENT REQUIRED] Administrator name</span>
+      </p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <p class="topbar-title">Kiamora administration</p>
+    </header>
+
+    <main id="km-admin-content" class="main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

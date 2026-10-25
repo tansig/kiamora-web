@@ -1,0 +1,16 @@
+<section class="dashboard">
+  <h1>Dashboard</h1>
+  <p class="intro">
+    Live catalogue metrics arrive in Milestone 4, once the Supabase schema and policies from
+    Milestone 2 are in place.
+  </p>
+
+  <dl class="metrics">
+    @for (metric of metrics; track metric.label) {
+      <div class="metric-card">
+        <dt>{{ metric.label }}</dt>
+        <dd>{{ metric.value }}</dd>
+      </div>
+    }
+  </dl>
+</section>

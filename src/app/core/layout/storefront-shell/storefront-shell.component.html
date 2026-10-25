@@ -1,0 +1,32 @@
+<a class="skip-link" href="#km-main-content">Skip to main content</a>
+
+<div class="announcement" role="note">
+  <p>[CONTENT REQUIRED] Consultation and service message pending business approval.</p>
+</div>
+
+<header class="header">
+  <a class="brand" routerLink="/" aria-label="Kiamora — home">
+    <span class="brand-mark" aria-hidden="true">◆</span>
+    <span class="brand-name">KIAMORA</span>
+  </a>
+
+  <nav class="nav" aria-label="Primary">
+    @for (item of navItems; track item) {
+      <button type="button" class="nav-item" disabled title="Arrives with the storefront milestone">
+        {{ item }}
+      </button>
+    }
+  </nav>
+</header>
+
+<main id="km-main-content" class="main">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p class="footer-brand">KIAMORA</p>
+  <p class="footer-note">
+    [CONTENT REQUIRED] Footer navigation, policies and contact details arrive with the storefront
+    milestone.
+  </p>
+</footer>

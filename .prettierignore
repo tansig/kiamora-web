@@ -1,0 +1,10 @@
+dist/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.angular/
+package-lock.json
+src/app/core/env/env.generated.ts
+mockups/
+assets/

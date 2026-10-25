@@ -1,0 +1,22 @@
+// Angular Material M3 theme scoped to the administrative portal palette.
+// The storefront never consumes Material components; it uses custom Kiamora styling.
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: var(--km-font-body),
+        brand-family: var(--km-font-display),
+        bold-weight: 700,
+      ),
+      density: 0,
+    )
+  );
+}
