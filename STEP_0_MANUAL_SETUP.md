@@ -63,12 +63,10 @@ npm --version
 npx.cmd --version
 code --version
 claude --version
-claude doctor
 ```
 
-- [ ] Complete `GLM_5_3_FLASH_SETUP.md` before the first Claude session.
-- [ ] Run Claude from a small test folder and use `/status` to confirm the Z.AI Anthropic-compatible endpoint and `ANTHROPIC_AUTH_TOKEN`.
-- [ ] Confirm all Claude model aliases map to `glm-5.3-flash[1m]`.
+The Claude CLI model provider was configured personally outside the repository and is not documented here.
+
 - [ ] Do not import company Claude configuration, sessions or skills.
 - [ ] Do not complete company or employer browser authentication. The selected personal Z.AI Coding Plan is the model provider for this project.
 
