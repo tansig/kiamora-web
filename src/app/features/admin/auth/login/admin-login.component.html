@@ -34,20 +34,20 @@
           <p class="form-error" role="alert">{{ message }}</p>
         }
 
+        @if (infoMessage(); as message) {
+          <p class="notice" role="status">{{ message }}</p>
+        }
+
         <button matButton="filled" type="submit" class="submit" [disabled]="submitting()">
           {{ submitting() ? 'Signing in…' : 'Sign in' }}
         </button>
       </form>
-
-      @if (notice(); as message) {
-        <p class="notice" role="status">{{ message }}</p>
-      }
     </mat-card-content>
 
     <mat-card-footer>
       <p class="hint">
-        Access is invite-only. There is no public registration page. [CONTENT REQUIRED] Password
-        reset instructions arrive with Milestone 2.
+        Access is invite-only. There is no public registration page.
+        <a routerLink="/admin/forgot-password">Forgot your password?</a>
       </p>
     </mat-card-footer>
   </mat-card>

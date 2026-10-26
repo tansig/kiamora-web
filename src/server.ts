@@ -37,10 +37,12 @@ app.use(
 
 /**
  * Handle all other requests by rendering the Angular application.
+ * The Node req/res pair is passed as REQUEST_CONTEXT so the SSR Supabase
+ * client can read and set HTTP-only session cookies.
  */
 app.use((req, res, next) => {
   angularApp
-    .handle(req)
+    .handle(req, { req, res })
     .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });

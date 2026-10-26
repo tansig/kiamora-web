@@ -1,14 +1,14 @@
 # Kiamora Project Status
 
-**Last updated:** 25 October 2026  
-**State:** Milestone 1 (application foundation) complete and validated. Milestone 2 next.
+**Last updated:** 26 October 2026  
+**State:** Milestone 2 implementation complete and gated; awaiting the user's Supabase manual checkpoint (`supabase/M2_MANUAL_CHECKPOINT.md`). Milestone 3 next.
 
 | Milestone | Status | Notes |
 |---|---|---|
 | 0. Manual readiness | Complete | Confirmed by user (Supabase project and Cloudflare account exist; `.env` populated) |
-| 1. Application foundation | **Complete** | Angular 22.2.x scaffolded; all gates pass; e2e smoke green |
-| 2. Supabase/Auth/RLS/Storage | Next | Schema gap resolutions approved; manual SQL review checkpoint before linking project |
-| 3. Public storefront | Pending | Database-backed, SSR; add proper 404 status code here |
+| 1. Application foundation | Complete | Angular 22.2.x scaffolded; all gates pass; e2e smoke green |
+| 2. Supabase/Auth/RLS/Storage | **Implementation complete — checkpoint pending** | Migrations, RLS, storage policies, Edge Function, auth flows written; user must review SQL, apply, test |
+| 3. Public storefront | Next | Database-backed, SSR; add proper 404 status code here |
 | 4. Administrative portal | Pending | Product/category/content CRUD |
 | 5. Content and polish | Pending | Customer assets non-blocking |
 | 6. Deployment and handover | Pending | Cloudflare Workers preview first; production domain keeps coming-soon page until cutover approval |
@@ -70,6 +70,16 @@ Files created/changed: `package.json`, `package-lock.json`, `angular.json`, `tsc
 - Fixes made during gating: route order (storefront `**` was shadowing `/admin/login`), semantic `h1` inside the Material login card (heading role for a11y/e2e), strictTemplates union type in admin nav, `@angular/animations` not required (Material 22 is CSS-animation based).
 - Known deferrals: unknown routes render the not-found page with HTTP 200 — proper 404 status is scheduled with the M3 SEO work; favicon/emblem placeholders until approved brand assets (M5).
 
+### 26 October 2026 (Milestone 2)
+
+Files created/changed: `supabase/config.toml`, `supabase/migrations/2026102600{00..08}*.sql` (extensions, helpers, admin tables + last-super-admin trigger, catalogue tables + publication rules, content tables, audit log, RLS policies, storage buckets/policies, safe seed), `supabase/tests/rls-policy.test.sql`, `supabase/functions/admin-directory/index.ts`, `supabase/M2_MANUAL_CHECKPOINT.md`, `src/server.ts` (passes `{req,res}` as REQUEST_CONTEXT), `src/app/core/supabase/*` (hand-authored database types, browser client with PKCE, SSR client with HTTP-only cookies), `src/app/core/auth/*` (AuthService, admin/guest/session/super-admin guards + specs), `src/app/features/admin/auth/{login,callback,forgot-password,update-password}/*`, admin shell (real profile + logout), route wiring.
+
+- Security design implemented: RLS on every table with revokes-first; `is_active_admin()`/`is_active_super_admin()` security-definer helpers avoid policy recursion; anonymous reads limited to published/active/live/visible rows; no public write path for invitations or audit log; publication rules enforced by trigger so no client can publish an incomplete product; storage buckets cap uploads at 5 MiB with a MIME allowlist; Edge Function re-verifies JWT + super-admin role via RLS and uses the service role only internally.
+- Approved gap fixes included: `style_tags`/`occasions` array columns with GIN indexes, carousel `content_position`, case-insensitive uniqueness via `lower()`/`upper()` indexes, single-row `site_settings` with `check (id = 1)`.
+- Environment finding: Docker is absent and the npm `npx supabase` wrapper crashes on this machine (`spawn UNKNOWN`), so migrations could not be executed locally — the apply/test gate moves to the manual checkpoint (`winget install Supabase.CLI` is the fix). The policy matrix is automatable via `supabase/tests/rls-policy.test.sql`.
+- Commands run: `npm install cookie`; `npm run typecheck`, `npm run lint`, `npm test` (19/19), `npm run build`, `npm run test:e2e` (3/3) — **all pass**.
+- Fixes made during gating: `@supabase/ssr` does not re-export `SupabaseClient` (import from supabase-js), guard results are `UrlTree`s (spec assertions updated), Vitest uses `vi.spyOn`, PKCE `code` exchange placed in `/auth/callback`, resend-invitation rewritten to respect the auth-user cascade (profile row is deleted and recreated with the new identity).
+
 ## Next action
 
-Begin Milestone 2: Supabase local structure, timestamped migrations (tables, constraints, RLS, storage policies, triggers incl. last-super-admin guard, audit log), seed data, typed Supabase browser/server clients with cookie sessions, auth guards and login/callback/reset flows, and the policy allow/deny test matrix. Manual checkpoint: the user reviews the SQL before it is applied to the linked Supabase project and creates/invites the first super admin.
+User executes `supabase/M2_MANUAL_CHECKPOINT.md`: review SQL → install CLI + `db push` → run `supabase/tests/rls-policy.test.sql` → configure Auth (no sign-ups, redirect URLs) → create the first super admin → deploy + verify the Edge Function. Milestone 3 starts after migrations are applied and the first admin signs in.

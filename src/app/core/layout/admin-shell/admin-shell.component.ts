@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+
+import { AuthService } from '../../auth/auth.service';
 
 /**
- * Protected administrative shell. Route protection (auth guard) is added in
- * Milestone 2; this milestone only establishes the layout and navigation.
+ * Protected administrative shell. The admin guard blocks unauthenticated or
+ * inactive access before this renders; RLS independently protects all data.
  */
 @Component({
   selector: 'km-admin-shell',
@@ -13,6 +15,11 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminShellComponent {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  protected readonly profile = this.auth.profile;
+
   protected readonly primaryNav: readonly {
     label: string;
     route: string | null;
@@ -27,5 +34,23 @@ export class AdminShellComponent {
     { label: 'Pages', route: null, enabled: false },
     { label: 'Administrators', route: null, enabled: false, superAdminOnly: true },
     { label: 'Settings', route: null, enabled: false },
-  ] as const;
+  ];
+
+  constructor() {
+    void this.auth.ensureInitialized();
+  }
+
+  protected initials(fullName: string): string {
+    return fullName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('');
+  }
+
+  protected async signOut(): Promise<void> {
+    await this.auth.signOut();
+    void this.router.navigate(['/admin/login']);
+  }
 }

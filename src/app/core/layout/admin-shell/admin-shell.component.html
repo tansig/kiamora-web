@@ -29,10 +29,21 @@
 
     <div class="sidebar-footer">
       <a class="nav-item" href="/" target="_blank" rel="noopener">View storefront</a>
-      <p class="profile" title="Authentication arrives in Milestone 2">
-        <span class="avatar" aria-hidden="true">?</span>
-        <span>[CONTENT REQUIRED] Administrator name</span>
-      </p>
+      @if (profile(); as admin) {
+        <p class="profile">
+          <span class="avatar" aria-hidden="true">{{ initials(admin.full_name) }}</span>
+          <span>
+            {{ admin.full_name }}
+            <em class="profile-role">{{ admin.role === 'super_admin' ? 'Super Admin' : 'Content Admin' }}</em>
+          </span>
+        </p>
+        <button type="button" class="nav-item sign-out" (click)="signOut()">Log out</button>
+      } @else {
+        <p class="profile">
+          <span class="avatar" aria-hidden="true">…</span>
+          <span>Checking session…</span>
+        </p>
+      }
     </div>
   </aside>
 
