@@ -11,10 +11,20 @@ describe('StaticContentRepository', () => {
     repository = TestBed.inject(StaticContentRepository);
   });
 
-  it('carries the business-confirmed WhatsApp number and delivery window', () => {
+  it('carries the business-confirmed WhatsApp number and kit tagline', () => {
     const settings = repository.getSettings();
     expect(settings.whatsappNumber).toBe('918588809456');
-    expect(settings.deliveryDays).toBe('15–25 days');
+    expect(settings.tagline).toBe('Yours, By Design.');
+  });
+
+  it('makes no delivery-time promises anywhere in content', () => {
+    const everything = JSON.stringify([
+      repository.getSettings(),
+      repository.getDesigns(),
+      repository.getFaq(),
+    ]);
+    expect(everything).not.toContain('15–25');
+    expect(everything).not.toContain('15-25');
   });
 
   it('never exposes a price in design content', () => {

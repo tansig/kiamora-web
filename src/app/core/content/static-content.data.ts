@@ -11,7 +11,6 @@ import {
 // Rules baked into this file:
 // - No prices anywhere: every design is "Price on consultation".
 // - No fabricated testimonials, certifications or claims.
-// - Delivery expectation: 15–25 days (business-confirmed).
 // - WhatsApp number is the business-confirmed enquiry channel.
 //
 // Imagery is concept photography used as bespoke design illustrations; swap any
@@ -22,11 +21,10 @@ import {
 export const STATIC_SETTINGS: SiteContentSettings = {
   brandName: 'Kiamora',
   tagline: 'Yours, By Design.',
-  announcement: 'Bespoke designs, made to order — delivered in 15–25 days',
+  announcement: 'Bespoke designs, made to order',
   whatsappNumber: '918588809456',
   whatsappDefaultMessage:
     'Hello Kiamora! I would like to start a bespoke jewellery consultation.',
-  deliveryDays: '15–25 days',
   instagramUrl: null,
 };
 
@@ -109,7 +107,7 @@ export const STATIC_DESIGNS: DesignContent[] = [
     customisation: STANDARD_CUSTOMISATION,
     seoTitle: 'Floral Halo Ring — Bespoke Design | Kiamora',
     seoDescription:
-      'A floral halo of diamonds around a brilliant centre stone, made to order in yellow, white or rose gold. Price on consultation; delivered in 15–25 days.',
+      'A floral halo of diamonds around a brilliant centre stone, made to order in yellow, white or rose gold. Price on consultation.',
   },
   {
     slug: 'promise-solitaire',
@@ -137,7 +135,7 @@ export const STATIC_DESIGNS: DesignContent[] = [
     customisation: STANDARD_CUSTOMISATION,
     seoTitle: 'The Promise Solitaire — Bespoke Design | Kiamora',
     seoDescription:
-      'A single brilliant diamond on a clean, polished band. Made to order in yellow, white or rose gold. Price on consultation; delivered in 15–25 days.',
+      'A single brilliant diamond on a clean, polished band. Made to order in yellow, white or rose gold. Price on consultation.',
   },
   {
     slug: 'diamond-tennis-bracelet',
@@ -165,7 +163,7 @@ export const STATIC_DESIGNS: DesignContent[] = [
     customisation: STANDARD_CUSTOMISATION,
     seoTitle: 'Diamond Tennis Bracelet — Bespoke Design | Kiamora',
     seoDescription:
-      'A matched line of brilliant diamonds in a secure, hidden-clasp setting. Made to order in yellow, white or rose gold. Price on consultation; delivered in 15–25 days.',
+      'A matched line of brilliant diamonds in a secure, hidden-clasp setting. Made to order in yellow, white or rose gold. Price on consultation.',
   },
   {
     slug: 'celebration-jewellery-set',
@@ -193,7 +191,7 @@ export const STATIC_DESIGNS: DesignContent[] = [
     customisation: STANDARD_CUSTOMISATION,
     seoTitle: 'Celebration Jewellery Set — Bespoke Design | Kiamora',
     seoDescription:
-      'Matching floral diamond studs and pendant, designed to wear together or apart. Made to order in yellow, white or rose gold. Price on consultation; delivered in 15–25 days.',
+      'Matching floral diamond studs and pendant, designed to wear together or apart. Made to order in yellow, white or rose gold. Price on consultation.',
   },
 ];
 
@@ -241,7 +239,7 @@ export const STATIC_HOMEPAGE: HomepageContent = {
     {
       eyebrow: 'Bespoke diamond jewellery',
       heading: 'Jewellery that celebrates you',
-      supportingText: 'Designed around your story, made to order in 15–25 days.',
+      supportingText: 'Designed around your story, made to order.',
       imagePath: 'assets/heroes/celebration-wide.webp',
       imageAlt: 'Woman wearing Kiamora floral diamond earrings and pendant at a celebration',
       primaryCtaLabel: 'Explore designs',
@@ -294,7 +292,6 @@ export const STATIC_HOMEPAGE: HomepageContent = {
   assuranceItems: [
     { title: 'Made to order', detail: 'Every piece starts from your consultation, not a shelf.' },
     { title: 'Price on consultation', detail: 'Your final quotation reflects the design you choose.' },
-    { title: 'Delivered in 15–25 days', detail: 'From approval to your doorstep, with care.' },
     { title: 'Personal consultation', detail: 'One-to-one guidance over WhatsApp, start to finish.' },
   ],
   consultation: {
@@ -311,7 +308,7 @@ export const STATIC_FAQ: FaqItem[] = [
   {
     question: 'How does a bespoke Kiamora order work?',
     answer:
-      'You begin with a WhatsApp consultation. We refine the design together, agree the final quotation, and only then begin crafting your piece. It is delivered within 15–25 days of approval.',
+      'You begin with a WhatsApp consultation. We refine the design together, agree the final quotation, and only then begin crafting your piece. ',
   },
   {
     question: 'How much does a design cost?',
@@ -321,7 +318,7 @@ export const STATIC_FAQ: FaqItem[] = [
   {
     question: 'How long does delivery take?',
     answer:
-      'Made-to-order pieces are delivered in 15–25 days from design approval. Your consultant confirms the exact timeline before production begins.',
+      'Made-to-order pieces are Your consultant confirms the exact delivery timeline with you before crafting begins and keeps you updated until your piece arrives.',
   },
   {
     question: 'Which gold colours can I choose?',
@@ -383,17 +380,17 @@ export const STATIC_PAGES: StaticPageContent = {
       },
       {
         title: '5 · Delivery',
-        body: 'Your finished piece is quality-checked, packaged and delivered in 15–25 days from approval.',
+        body: 'Your finished piece is quality-checked, packaged and delivered — your consultant confirms the exact timeline with you.',
       },
     ],
   },
   about: {
     heading: 'Kiamora — yours by design',
     intro:
-      'Kiamora is a bespoke jewellery house. We do not begin with a catalogue page; we begin with your story.',
+      'Kiamora is a bespoke lab-grown diamond jewellery house. We do not begin with a catalogue page; we begin with your story.',
     body: [
       'Every design you see here is a starting point. A floral halo becomes your engagement ring. A line of brilliants becomes an anniversary gift with your dates engraved where only you know.',
-      'We work one-to-one over WhatsApp, refine the design together, agree a clear quotation, and deliver the finished piece in 15–25 days — made to order, made for you.',
+      'We work one-to-one over WhatsApp, refine the design together, agree a clear quotation, and deliver the finished piece — made to order, made for you.',
     ],
   },
   guide: {
@@ -414,7 +411,7 @@ export const STATIC_PAGES: StaticPageContent = {
       },
       {
         title: 'Delivery',
-        body: 'Made-to-order pieces are delivered in 15–25 days from design approval. Your consultant confirms the timeline before crafting begins.',
+        body: 'Every piece is made to order. Your consultant confirms the timeline before crafting begins.',
       },
       {
         title: 'Caring for your jewellery',
@@ -468,7 +465,7 @@ export const STATIC_PAGES: StaticPageContent = {
       },
       {
         title: 'Made-to-order pieces',
-        body: 'Pieces are crafted specifically for you after approval and are delivered within the confirmed timeline of 15–25 days.',
+        body: 'Pieces are crafted specifically for you after approval and are delivered within the timeline confirmed in your quotation.',
       },
       {
         title: 'Imagery',

@@ -49,25 +49,29 @@
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: var(--km-tap-target);
   text-decoration: none;
   margin-right: auto;
+  line-height: 1.1;
 }
 
-.brand-text {
-  font-family: var(--km-font-display);
-  font-size: clamp(22px, 3vw, 30px);
+.brand-name {
+  font-family: var(--km-font-brand);
+  font-size: clamp(26px, 3vw, 34px);
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
   color: var(--km-espresso-950);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
 }
 
-.brand-sep {
+.brand-tagline {
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
   color: var(--km-champagne-500);
-  font-weight: 400;
-  padding: 0 2px;
 }
 
 .nav {

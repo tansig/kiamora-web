@@ -17,7 +17,6 @@ export interface SiteContentSettings {
   announcement: string;
   whatsappNumber: string; // international digits only, no +
   whatsappDefaultMessage: string;
-  deliveryDays: string; // e.g. "15–25 days"
   instagramUrl: string | null;
 }
 

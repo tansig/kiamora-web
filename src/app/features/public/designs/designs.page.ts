@@ -29,7 +29,6 @@ export class DesignsPage {
   private readonly route = inject(ActivatedRoute);
   private readonly whatsapp = inject(WhatsAppService);
 
-  protected readonly settings = this.content.getSettings();
   protected readonly categories = this.content.getCategories();
   protected readonly colourMeta = GOLD_COLOUR_META;
   protected readonly catalogueDownload = this.content.getDownloadLink('catalogue');

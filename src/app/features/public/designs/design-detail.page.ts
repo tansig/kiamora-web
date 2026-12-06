@@ -16,7 +16,6 @@ import {
   DesignContent,
   designImageFallback,
 } from '../../../core/content/content-adapter';
-import { STATIC_SETTINGS } from '../../../core/content/static-content.data';
 import { WhatsAppService } from '../../../core/whatsapp/whatsapp';
 
 /**
@@ -40,7 +39,6 @@ export class DesignDetailPage {
   /** Bound from the route via withComponentInputBinding. */
   readonly slug = input.required<string>();
 
-  protected readonly settings = STATIC_SETTINGS;
 
   protected readonly design = computed(() => this.content.getDesignBySlug(this.slug()));
 

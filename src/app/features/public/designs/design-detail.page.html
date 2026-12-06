@@ -46,7 +46,7 @@
         }
         <p class="collection-eyebrow">{{ d.productType }} · Made to order</p>
         <h1>{{ d.name }}</h1>
-        <p class="reference">Reference {{ d.reference }} · Delivered in {{ settings.deliveryDays }}</p>
+        <p class="reference">Reference {{ d.reference }} · Made to order</p>
         <p class="price-line">{{ d.priceLine }}</p>
 
         <div class="colour-block">
@@ -89,10 +89,6 @@
             <div class="config-row">
               <dt>Gold colour</dt>
               <dd>{{ activeColour()?.label }}</dd>
-            </div>
-            <div class="config-row">
-              <dt>Delivery</dt>
-              <dd>{{ settings.deliveryDays }} after design approval</dd>
             </div>
             <div class="config-row">
               <dt>Price</dt>
