@@ -35,8 +35,9 @@ for (const job of JOBS) {
   console.log(`[image] ${job.out} ${info.width}x${info.height} ${Math.round(info.size / 1024)}KB`);
 }
 
-// Header emblem + favicon are already tiny SVGs — copy as-is.
+// Brand kit vector assets are tiny — copy from the tracked source copies.
 import { copyFileSync } from 'node:fs';
-copyFileSync(resolve(root, 'assets/kiamora-logo.svg'), resolve(root, 'public/assets/kiamora-logo.svg'));
-copyFileSync(resolve(root, 'assets/favicon.svg'), resolve(root, 'public/favicon.svg'));
-console.log('[image] copied emblem SVG + favicon');
+copyFileSync(resolve(root, 'assets/brand/logo.svg'), resolve(root, 'public/logo.svg'));
+copyFileSync(resolve(root, 'assets/brand/favicon.svg'), resolve(root, 'public/favicon.svg'));
+copyFileSync(resolve(root, 'assets/brand/favicon.ico'), resolve(root, 'public/favicon.ico'));
+console.log('[image] copied brand kit logos + favicons');

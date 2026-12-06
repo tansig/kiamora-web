@@ -20,13 +20,13 @@ const check = (label, ok, detail = '') => {
 };
 
 const TEXTUAL = new Set(['.html', '.js', '.css', '.xml', '.txt', '.svg', '.json', '']);
+// "By DT Diamonds" branding is user-approved for the site (6 Dec 2026) —
+// the scan guards secrets only.
 const FORBIDDEN = [
   'service_role',
   'supabase_service_role_key',
   'sbp_',
   'anthropic_auth_token',
-  'dt diamonds',
-  'dtdiamonds',
 ];
 
 function* walk(dir) {
@@ -128,7 +128,7 @@ try {
   check('/admin is not a public route (404 fallback)', admin.status === 404);
   check('prerendered HTML contains no admin navigation', !(await fetchText('/')).text.includes('/admin/login'));
 
-  // 8. Secret and branding scan across every textual output file.
+  // 8. Secret scan across every textual output file.
   let scanned = 0;
   const hits = [];
   for (const file of walk(browserDir)) {
@@ -142,7 +142,13 @@ try {
       }
     }
   }
-  check(`scanned ${scanned} text files for secrets and DT branding`, hits.length === 0, hits.join('; '));
+  check(`scanned ${scanned} text files for secrets`, hits.length === 0, hits.join('; '));
+
+  // 9. Brand kit assets are served.
+  for (const brandFile of ['logo.svg', 'favicon.svg', 'favicon.ico', 'icons/icon-180.png']) {
+    const response = await fetch(`${BASE}/${brandFile}`);
+    check(`brand asset /${brandFile}`, response.ok, `status ${response.status}`);
+  }
 
   // 9. og:image exists.
   const og = await fetch(`${BASE}/assets/og-image.webp`);

@@ -43,20 +43,33 @@ test.describe('public release journeys', () => {
     expect(href?.startsWith(`${WA_LINK}?text=`)).toBe(true);
   });
 
-  test('catalogue lists designs, filters by category and gold colour', async ({ page }) => {
+  test('catalogue lists designs and filters by category chips on desktop', async ({ page }) => {
     await page.goto('/designs');
     await expect(page).toHaveTitle(/Designs/);
     await expect(page.getByText('Price on consultation')).not.toHaveCount(0);
 
-    await page.getByRole('link', { name: 'Rings', exact: true }).first().click();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.getByRole('link', { name: 'Rings', exact: true }).click();
     await expect(page).toHaveURL(/category=rings/);
 
-    await page.getByRole('link', { name: 'Rose Gold' }).first().click();
-    await expect(page).toHaveURL(/colour=rose_gold/);
+    // Gold-colour filter no longer exists.
+    await expect(page.getByRole('link', { name: /Rose Gold/ })).toHaveCount(0);
 
-    // Every design remains "price on consultation" after filtering.
     const cards = page.locator('km-design-card');
     await expect(cards.first()).toBeVisible();
+  });
+
+  test('category filter is a dropdown on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/designs');
+
+    const select = page.locator('.category-select');
+    await expect(select).toBeVisible();
+    await expect(page.locator('.category-chips')).toBeHidden();
+
+    await select.selectOption('rings');
+    await expect(page).toHaveURL(/category=rings/);
+    await expect(page.locator('km-design-card').first()).toBeVisible();
   });
 
   test('design deep link renders gallery, colour selector and encoded enquiry', async ({

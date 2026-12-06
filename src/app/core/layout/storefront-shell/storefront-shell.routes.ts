@@ -20,7 +20,7 @@ export const STOREFRONT_ROUTES: Routes = [
         title: 'Kiamora — Bespoke Diamond Jewellery, Yours by Design',
         data: {
           description:
-            'Kiamora designs bespoke diamond jewellery around your story — rings, bracelets, earrings and sets, made to order and delivered in 15–25 days. Price on consultation.',
+            'Kiamora designs bespoke diamond jewellery around your story — rings, bracelets, earrings and sets, made to order. Price on consultation.',
         },
       },
       {
@@ -40,7 +40,7 @@ export const STOREFRONT_ROUTES: Routes = [
         title: 'The Bespoke Journey | Kiamora',
         data: {
           description:
-            'From WhatsApp consultation to design refinement, quotation, crafting and delivery in 15–25 days — the Kiamora bespoke journey.',
+            'From WhatsApp consultation to design refinement, quotation, crafting and delivery — the Kiamora bespoke journey.',
         },
       },
       {
@@ -60,7 +60,7 @@ export const STOREFRONT_ROUTES: Routes = [
         title: 'The Kiamora Guide | Kiamora',
         data: {
           description:
-            'The Kiamora guide: starting a design, gold colours, pricing on consultation, delivery in 15–25 days and jewellery care. Download the PDF guide.',
+            'The Kiamora guide: starting a design, gold colours, pricing on consultation, delivery timelines and jewellery care. Download the PDF guide.',
         },
       },
       {

@@ -1,20 +1,25 @@
-// Kiamora design tokens — source: UI_SPECS.md section 2.
-// Storefront canvas is warm ivory; deep forest is reserved for the admin portal.
+// Kiamora design tokens.
+// Brand colours follow the official Vendor Brand Kit v2.0 (assets/brand/):
+// emerald #123D32, gold #C6A66B, ivory #F7F3EA, charcoal #252525.
+// Derived shades and the warm espresso art direction for dark storefront bands
+// stay from the approved UI_SPECS direction.
 
 :root {
-  // Colour
-  --km-espresso-950: #241712;
-  --km-espresso-800: #3a2920;
+  // Colour — brand (kit)
+  --km-forest-950: #0b2b23; // derived darker emerald (admin sidebar)
+  --km-forest-900: #123d32; // kit emerald — brand primary
+  --km-forest-700: #2a6353; // derived lighter emerald
+  --km-gold-500: #c6a66b; // kit gold
+  --km-gold-300: #e2cf9f;
+  --km-ivory-50: #f7f3ea; // kit ivory
+  --km-ink-900: #252525; // kit charcoal
   --km-champagne-500: #a98245;
   --km-champagne-100: #e9dfcf;
-  --km-forest-950: #082a24;
-  --km-forest-900: #0d3b32;
-  --km-forest-700: #1f5c4d;
-  --km-gold-500: #c6a66b;
-  --km-gold-300: #e2cf9f;
-  --km-ivory-50: #fbf8f1;
+
+  // Colour — storefront art direction (UI_SPECS-approved)
+  --km-espresso-950: #241712;
+  --km-espresso-800: #3a2920;
   --km-stone-100: #f2efe7;
-  --km-ink-900: #1d2522;
   --km-ink-600: #65706c;
   --km-success: #23845f;
   --km-warning: #c8872d;
@@ -22,7 +27,12 @@
 
   // Typography
   --km-font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --km-font-brand: 'Poiret One', 'Cormorant Garamond', sans-serif;
   --km-font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  // Brand wordmark colours (user-provided logo style)
+  --km-brand-gold: #946817;
+  --km-brand-ink: #392637;
 
   // Shape
   --km-radius-storefront: 4px;

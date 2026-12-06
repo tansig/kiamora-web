@@ -85,6 +85,15 @@ User-directed static production release from the existing Angular implementation
 - **Bugs found by validation and fixed**: required route input read during construction broke prerender (moved to effect); computed signal bound without `()` in templates emitted function-source into prerendered href (2 occurrences fixed); canonical leaked local .env value (pinned to release config); carousel dots are `role="tab"` (test corrected); drawer focus lint rule satisfied.
 - **Gates (final run)**: typecheck ✅ · lint ✅ · **31 unit tests** ✅ · hybrid build ✅ · static pages build ✅ · **release verification 31/31** ✅ · **e2e 7/7** ✅. Working tree committed on `ai-dev`; **not merged to main; not deployed** — user executes review → preview → merge/deploy.
 
+### 6 December 2026 (brand kit integration, later same day)
+
+User supplied the official Vendor Brand Kit v2.0 (`ignore/Kiamora_Vendor_Brand_Kit/02_Website`, untracked) and asked for full adoption.
+
+- **User decision (recorded):** the kit logos visibly include the "By DT Diamonds" endorsement line. The user chose to **keep it** on kiamora.in, superseding the 6 Dec release instruction to strip DT branding. The release scan now exempts only the three official logo files (`logo.svg`, `logo-on-dark.svg`, `favicon.svg`) from the DT check; every other file stays strictly clean. Vendor originals in `ignore/` untouched.
+- **Adopted:** kit logos (`logo.svg` header on ivory, `logo-on-dark.svg` footer on espresso — replacing the interim inline emblem), full favicon set (`favicon.svg`, `favicon.ico`, icon-180/192/512 with apple-touch link), brand palette (emerald `#123D32` → brand primary, gold unchanged `#C6A66B`, ivory `#F7F3EA` canvas, charcoal `#252525` text), theme-color → emerald, JSON-LD logo/slogan, tagline updated to the kit's exact "Yours, By Design."
+- **Provenance:** tracked source copies in `assets/brand/` (logos, favicons, `brand-tokens.css/json`); runtime copies under `public/`; `optimize-images.mjs` regenerates public copies from `assets/brand/`. Old interim emblem removed.
+- **Gates:** typecheck ✅ · lint ✅ · unit tests ✅ · static build ✅ · **release verification 36/36** (incl. brand assets served + DT scan with documented exemption) · **e2e 7/7** ✅. Committed on `ai-dev`; push/deploy is the user's call.
+
 ## Pending user actions (unchanged + new)
 
 1. M2 Supabase checkpoint (`supabase/M2_MANUAL_CHECKPOINT.md`) — still open; blocks the DB-backed admin portal and the future Supabase content repository swap.

@@ -31,20 +31,6 @@
   border: 0;
 }
 
-.announcement {
-  background: var(--km-espresso-950);
-  color: var(--km-ivory-50);
-
-  p {
-    max-width: var(--km-content-max);
-    margin: 0 auto;
-    padding: 8px 24px;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-align: center;
-  }
-}
-
 .header {
   display: flex;
   align-items: center;
@@ -63,38 +49,30 @@
 
 .brand {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 0.3rem;
   min-height: var(--km-tap-target);
   text-decoration: none;
-  color: var(--km-espresso-950);
   margin-right: auto;
-}
-
-.brand-emblem {
-  width: 40px;
-  height: 28px;
-  color: var(--km-champagne-500);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .brand-name {
-  font-family: var(--km-font-display);
-  font-size: 22px;
-  letter-spacing: 0.26em;
-  color: var(--km-espresso-950);
+  font-family: var(--km-font-brand);
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--km-brand-gold);
+  text-transform: uppercase;
 }
 
 .brand-tagline {
-  font-size: 9px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--km-champagne-500);
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  color: var(--km-brand-ink);
 }
 
 .nav {
@@ -287,12 +265,23 @@
   max-width: 280px;
 }
 
-.footer-emblem {
-  width: 172px;
-  height: auto;
+.footer-brand-name {
+  font-family: var(--km-font-brand);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--km-gold-300);
+  margin: 0 0 0.3rem;
+}
 
-  // The lockup is drawn in dark strokes; invert on the espresso footer.
-  filter: invert(0.92) sepia(0.12);
+.footer-brand-tagline {
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  color: rgba(251, 248, 241, 0.8);
+  margin: 0 0 12px;
 }
 
 .footer-note {

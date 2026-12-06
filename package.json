@@ -38,6 +38,7 @@
     "@angular/ssr": "^22.2.4",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
+    "@fontsource/poiret-one": "^5.3.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "cookie": "^2.0.1",

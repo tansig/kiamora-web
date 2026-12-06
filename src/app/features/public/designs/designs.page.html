@@ -7,11 +7,12 @@
   <h1>{{ activeCategoryName() }}</h1>
   <p class="subline">
     {{ filteredDesigns().length }} bespoke {{ filteredDesigns().length === 1 ? 'design' : 'designs' }}
-    · every piece made to order · {{ settings.deliveryDays }} delivery
+    · every piece made to order
   </p>
 
-  <div class="filters" role="group" aria-label="Filter designs">
-    <div class="filter-group" aria-label="Filter by category">
+  <div class="filters">
+    <!-- Desktop: category chips -->
+    <div class="filter-group category-chips" role="group" aria-label="Filter designs by category">
       <a
         class="filter-chip"
         [routerLink]="[]"
@@ -32,25 +33,16 @@
       }
     </div>
 
-    <div class="filter-group" aria-label="Filter by gold colour">
-      @for (colour of allColours; track colour) {
-        <a
-          class="filter-chip"
-          [routerLink]="[]"
-          [queryParams]="colourLink(colour)"
-          [class.filter-chip--active]="activeColour() === colour"
-        >
-          @if (colour !== 'all') {
-            <span
-              class="swatch"
-              [style.background]="colourMeta[colour].swatchHex"
-              aria-hidden="true"
-            ></span>
-          }
-          {{ colourLabel(colour) }}
-        </a>
-      }
-    </div>
+    <!-- Mobile: category dropdown -->
+    <label class="category-select-wrap">
+      <span class="visually-hidden">Filter designs by category</span>
+      <select class="category-select" [value]="activeCategory()" (change)="onCategoryChange($event)">
+        <option value="all">All designs</option>
+        @for (category of categories; track category.slug) {
+          <option [value]="category.slug">{{ category.name }}</option>
+        }
+      </select>
+    </label>
   </div>
 </header>
 

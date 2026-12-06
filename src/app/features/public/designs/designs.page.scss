@@ -35,22 +35,42 @@
 
 .filters {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
   padding-bottom: 20px;
   border-bottom: var(--km-border-subtle);
+}
+
+// Desktop: chips. Mobile: dropdown.
+.filter-group {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
 
   @media (min-width: 768px) {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    display: flex;
   }
 }
 
-.filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.category-select-wrap {
+  display: block;
+  width: 100%;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.category-select {
+  width: 100%;
+  min-height: var(--km-tap-target);
+  padding: 0 14px;
+  border: 1px solid rgba(29, 37, 34, 0.18);
+  border-radius: var(--km-radius-storefront);
+  background: #fff;
+  color: var(--km-espresso-800);
+  font: inherit;
+  font-size: 14px;
+  appearance: auto;
 }
 
 .filter-chip {
@@ -76,12 +96,16 @@
   }
 }
 
-.swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid rgba(29, 37, 34, 0.25);
-  display: inline-block;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .download-strip {
