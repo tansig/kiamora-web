@@ -1,17 +1,17 @@
 # Kiamora Project Status
 
-**Last updated:** 26 October 2026  
-**State:** Milestone 2 implementation complete and gated; awaiting the user's Supabase manual checkpoint (`supabase/M2_MANUAL_CHECKPOINT.md`). Milestone 3 next.
+**Last updated:** 6 December 2026  
+**State:** Public kiamora.in release implemented and validated (static GitHub Pages build, admin disabled, content adapter in place). Supabase M2 checkpoint still pending. Deployment is a user action — not executed.
 
 | Milestone | Status | Notes |
 |---|---|---|
-| 0. Manual readiness | Complete | Confirmed by user (Supabase project and Cloudflare account exist; `.env` populated) |
-| 1. Application foundation | Complete | Angular 22.2.x scaffolded; all gates pass; e2e smoke green |
-| 2. Supabase/Auth/RLS/Storage | **Implementation complete — checkpoint pending** | Migrations, RLS, storage policies, Edge Function, auth flows written; user must review SQL, apply, test |
-| 3. Public storefront | Next | Database-backed, SSR; add proper 404 status code here |
-| 4. Administrative portal | Pending | Product/category/content CRUD |
-| 5. Content and polish | Pending | Customer assets non-blocking |
-| 6. Deployment and handover | Pending | Cloudflare Workers preview first; production domain keeps coming-soon page until cutover approval |
+| 0. Manual readiness | Complete | Confirmed by user |
+| 1. Application foundation | Complete | Angular 22.2.x, hybrid rendering, tokens, gates pass |
+| 2. Supabase/Auth/RLS/Storage | Implementation complete — **checkpoint pending** | Migrations written but never applied to the linked project |
+| 3. Public storefront | **Shipped as static release (see 6 Dec)** | Supabase-backed SSR variant deferred until M2 checkpoint completes |
+| 4. Administrative portal | Pending | Admin disabled in release (`RELEASE_CONFIG.adminEnabled = false`); code intact |
+| 5. Content and polish | Partial | Launch content shipped; catalogue PDFs + real photography pending |
+| 6. Deployment and handover | Prepared | GH Pages workflow added; deployment is user-executed. Cloudflare Workers/SSR plan superseded for launch per user direction (documented deviation) |
 
 ## Confirmed decisions
 
@@ -70,8 +70,31 @@ Files created/changed: `package.json`, `package-lock.json`, `angular.json`, `tsc
 - Fixes made during gating: route order (storefront `**` was shadowing `/admin/login`), semantic `h1` inside the Material login card (heading role for a11y/e2e), strictTemplates union type in admin nav, `@angular/animations` not required (Material 22 is CSS-animation based).
 - Known deferrals: unknown routes render the not-found page with HTTP 200 — proper 404 status is scheduled with the M3 SEO work; favicon/emblem placeholders until approved brand assets (M5).
 
-### 26 October 2026 (Milestone 2)
+### 6 December 2026 (public kiamora.in release)
 
+User-directed static production release from the existing Angular implementation (original SPEC routes for collections/products, Workers+SSR deployment and the admin portal intentionally deferred; deviation recorded here with user approval).
+
+- **Content seam**: `core/content/` — `ContentRepository` interface (`CONTENT_REPOSITORY` injection token), `static-content.repository.ts` + `static-content.data.ts` (version-controlled launch content) and generated `downloads.generated.ts` availability flags. A future Supabase repository replaces the provider; no UI rewrites.
+- **Routes shipped**: `/`, `/designs`, `/designs/:slug` (4 prerendered designs), `/bespoke`, `/about`, `/guide`, `/faq`, `/contact`, `/privacy`, `/terms`, explicit `/404` + wildcard. Admin routes compiled out of this release (`RELEASE_CONFIG.adminEnabled = false`); auth/RLS code untouched. `/admin` verifies as a 404.
+- **Release content rules honoured**: every design "Price on consultation" (unit-tested: no prices in content data), delivery 15–25 days, WhatsApp 918588809456 (unit-tested + verified in built HTML), no fabricated testimonials/certifications, DT Diamonds removed from public output (scan passes), emblem = approved diamond-present `kiamora-logo.svg`.
+- **Accessibility**: carousel arrows/dots/keyboard/swipe, autoplay pauses on hover/focus/hidden/reduced-motion, LCP-prioritised first slide, gold selector with swatch+text+`aria-pressed`, mobile drawer with Escape/close, skip links, 44px targets.
+- **Downloads**: `Designs Delivered` catalogue and Kiamora Guide buttons auto-fall-back to "request on WhatsApp" until real PDFs are placed at `public/downloads/designs-delivered-catalogue.pdf` / `public/downloads/kiamora-guide.pdf` (build detects presence — no placeholder ever ships publicly).
+- **Static Pages pipeline**: `build:pages` (outputMode static, ssr:false, per-route prerender incl. design slugs) → `prepare-pages.mjs` (CNAME `.nojekyll` `404.html`) → `generate-sitemap.mjs` (14 URLs from actual output) → `verify-release.mjs` (**31 checks, all pass**: routes, deep-link refresh behaviour, WhatsApp links, CNAME content, sitemap/robots, canonical URLs, admin absence, secret + DT scan over all text output). GitHub Actions workflow `deploy-pages.yml` (typecheck/lint/test gates → build → verify → deploy; push to main or manual dispatch only).
+- **SEO**: per-route titles/descriptions/OG via `KiamoraTitleStrategy`, canonical pinned to `https://kiamora.in` via `RELEASE_CONFIG.siteUrl` (never local .env), Organisation JSON-LD, OG image, sitemap, robots (blocks /admin).
+- **Images**: sharp-optimised WebP (26–145KB, originals never shipped), lazy-loaded below the fold, committed to `public/assets/`.
+- **Bugs found by validation and fixed**: required route input read during construction broke prerender (moved to effect); computed signal bound without `()` in templates emitted function-source into prerendered href (2 occurrences fixed); canonical leaked local .env value (pinned to release config); carousel dots are `role="tab"` (test corrected); drawer focus lint rule satisfied.
+- **Gates (final run)**: typecheck ✅ · lint ✅ · **31 unit tests** ✅ · hybrid build ✅ · static pages build ✅ · **release verification 31/31** ✅ · **e2e 7/7** ✅. Working tree committed on `ai-dev`; **not merged to main; not deployed** — user executes review → preview → merge/deploy.
+
+## Pending user actions (unchanged + new)
+
+1. M2 Supabase checkpoint (`supabase/M2_MANUAL_CHECKPOINT.md`) — still open; blocks the DB-backed admin portal and the future Supabase content repository swap.
+2. Provide real `Designs Delivered` catalogue + Kiamora Guide PDFs (drop into `public/downloads/` with the exact filenames above).
+3. Replace concept photography and confirm final design names/references in `static-content.data.ts` when approved catalogue assets arrive.
+4. Final legal review of `/privacy` and `/terms` drafts.
+5. GitHub repository → Settings → Pages → Source: **GitHub Actions** (one-time, before first deploy).
+6. Optional: set the real WhatsApp number in `.env` (release currently reads it from the version-controlled content adapter).
+
+### 26 October 2026 (Milestone 2)
 Files created/changed: `supabase/config.toml`, `supabase/migrations/2026102600{00..08}*.sql` (extensions, helpers, admin tables + last-super-admin trigger, catalogue tables + publication rules, content tables, audit log, RLS policies, storage buckets/policies, safe seed), `supabase/tests/rls-policy.test.sql`, `supabase/functions/admin-directory/index.ts`, `supabase/M2_MANUAL_CHECKPOINT.md`, `src/server.ts` (passes `{req,res}` as REQUEST_CONTEXT), `src/app/core/supabase/*` (hand-authored database types, browser client with PKCE, SSR client with HTTP-only cookies), `src/app/core/auth/*` (AuthService, admin/guest/session/super-admin guards + specs), `src/app/features/admin/auth/{login,callback,forgot-password,update-password}/*`, admin shell (real profile + logout), route wiring.
 
 - Security design implemented: RLS on every table with revokes-first; `is_active_admin()`/`is_active_super_admin()` security-definer helpers avoid policy recursion; anonymous reads limited to published/active/live/visible rows; no public write path for invitations or audit log; publication rules enforced by trigger so no client can publish an incomplete product; storage buckets cap uploads at 5 MiB with a MIME allowlist; Edge Function re-verifies JWT + super-admin role via RLS and uses the service role only internally.

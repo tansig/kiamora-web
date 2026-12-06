@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Administrative portal is not part of the public release.
+Disallow: /admin
+Disallow: /auth
+
+Sitemap: https://kiamora.in/sitemap.xml

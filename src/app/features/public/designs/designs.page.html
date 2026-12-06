@@ -1,0 +1,87 @@
+<header class="catalogue-head">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a routerLink="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Designs</span>
+  </nav>
+  <h1>{{ activeCategoryName() }}</h1>
+  <p class="subline">
+    {{ filteredDesigns().length }} bespoke {{ filteredDesigns().length === 1 ? 'design' : 'designs' }}
+    · every piece made to order · {{ settings.deliveryDays }} delivery
+  </p>
+
+  <div class="filters" role="group" aria-label="Filter designs">
+    <div class="filter-group" aria-label="Filter by category">
+      <a
+        class="filter-chip"
+        [routerLink]="[]"
+        [queryParams]="categoryLink('all')"
+        [class.filter-chip--active]="activeCategory() === 'all'"
+      >
+        All
+      </a>
+      @for (category of categories; track category.slug) {
+        <a
+          class="filter-chip"
+          [routerLink]="[]"
+          [queryParams]="categoryLink(category.slug)"
+          [class.filter-chip--active]="activeCategory() === category.slug"
+        >
+          {{ category.name }}
+        </a>
+      }
+    </div>
+
+    <div class="filter-group" aria-label="Filter by gold colour">
+      @for (colour of allColours; track colour) {
+        <a
+          class="filter-chip"
+          [routerLink]="[]"
+          [queryParams]="colourLink(colour)"
+          [class.filter-chip--active]="activeColour() === colour"
+        >
+          @if (colour !== 'all') {
+            <span
+              class="swatch"
+              [style.background]="colourMeta[colour].swatchHex"
+              aria-hidden="true"
+            ></span>
+          }
+          {{ colourLabel(colour) }}
+        </a>
+      }
+    </div>
+  </div>
+</header>
+
+<section class="download-strip" aria-label="Designs Delivered catalogue">
+  @if (catalogueDownload.href; as href) {
+    <a class="download-link" [href]="href" download>
+      Download {{ catalogueDownload.label }} (PDF)
+    </a>
+  } @else {
+    <a
+      class="download-link"
+      [href]="catalogueWhatsApp"
+      target="_blank"
+      rel="noopener"
+      aria-label="Request the Designs Delivered catalogue on WhatsApp (opens in a new tab)"
+    >
+      Request the Designs Delivered catalogue on WhatsApp
+    </a>
+  }
+</section>
+
+@if (filteredDesigns().length > 0) {
+  <section class="grid" aria-label="Designs">
+    @for (design of filteredDesigns(); track design.slug) {
+      <km-design-card [design]="design" />
+    }
+  </section>
+} @else {
+  <section class="empty" aria-live="polite">
+    <h2>Nothing matches that combination yet</h2>
+    <p>Try another gold colour — or message us and we will design exactly what you have in mind.</p>
+    <a class="empty-link" routerLink="/designs">Clear filters</a>
+  </section>
+}

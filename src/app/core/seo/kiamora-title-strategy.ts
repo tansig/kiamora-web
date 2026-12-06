@@ -1,8 +1,10 @@
+import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-import { publicEnv } from '../env/public-env';
+import { RELEASE_CONFIG } from '../config/release-config';
+
 
 const DEFAULT_TITLE = 'Kiamora';
 const DEFAULT_DESCRIPTION =
@@ -16,6 +18,7 @@ const DEFAULT_DESCRIPTION =
 export class KiamoraTitleStrategy extends TitleStrategy {
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
+  private readonly document = inject(DOCUMENT);
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const title = this.buildTitle(snapshot) ?? DEFAULT_TITLE;
@@ -26,6 +29,21 @@ export class KiamoraTitleStrategy extends TitleStrategy {
     this.metaService.updateTag({ property: 'og:title', content: title });
     this.metaService.updateTag({ property: 'og:description', content: description });
     this.metaService.updateTag({ property: 'og:site_name', content: DEFAULT_TITLE });
+    this.updateCanonical(snapshot);
+  }
+
+  /** Canonical points at the apex domain so filters and params never split SEO. */
+  private updateCanonical(snapshot: RouterStateSnapshot): void {
+    const path = snapshot.url.split('?')[0] || '/';
+    const canonicalUrl = `${this.siteUrl.replace(/\/$/, '')}${path}`;
+
+    let link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', canonicalUrl);
   }
 
   private extractDeepestData(
@@ -51,8 +69,8 @@ export class KiamoraTitleStrategy extends TitleStrategy {
     return value;
   }
 
-  /** Site URL is public configuration; canonical tags land with the M3 SEO work. */
+  /** Canonical origin is release configuration, never a local .env value. */
   get siteUrl(): string {
-    return publicEnv.PUBLIC_SITE_URL;
+    return RELEASE_CONFIG.siteUrl;
   }
 }

@@ -38,16 +38,22 @@ Browser
 
 ```powershell
 npm install
-npm run dev
+npm run dev           # dev server with SSR/hydration (admin dev work)
 npm run typecheck
 npm run lint
-npm run test
-npm run test:e2e
-npm run build
-npm run preview
+npm run test          # Vitest unit tests
+npm run test:e2e      # Playwright browser journeys
+npm run build         # full hybrid build (browser + server)
+
+# Public kiamora.in release (GitHub Pages, static, admin disabled)
+npm run build:pages   # static build + CNAME/.nojekyll/404.html + sitemap
+npm run verify:release # serves the build like Pages does and checks everything
+npm run serve:pages   # preview the static release at http://localhost:8080
 ```
 
-Claude must create and document any missing scripts during Milestone 1.
+Deployment: `.github/workflows/deploy-pages.yml` publishes on push to `main`
+or a manual dispatch. Repository Settings → Pages must be set to
+**GitHub Actions** source.
 
 ## Source of truth
 

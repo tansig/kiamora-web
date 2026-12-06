@@ -44,6 +44,7 @@ __screenshots__/
 
 # Generated environment values from .env
 src/app/core/env/env.generated.ts
+src/app/core/content/downloads.generated.ts
 
 # Cloudflare
 .wrangler/

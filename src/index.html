@@ -2,15 +2,45 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Kiamora</title>
+    <title>Kiamora — Bespoke Diamond Jewellery, Yours by Design</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="[CONTENT REQUIRED] Kiamora bespoke jewellery — approved brand description pending."
+      content="Kiamora designs bespoke diamond jewellery around your story — made to order and delivered in 15–25 days. Price on consultation."
     />
-    <meta name="theme-color" content="#fbf8f1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <meta name="theme-color" content="#241712" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Open Graph defaults; route-level values override via KiamoraTitleStrategy -->
+    <meta property="og:site_name" content="Kiamora" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiamora.in/" />
+    <meta property="og:title" content="Kiamora — Bespoke Diamond Jewellery, Yours by Design" />
+    <meta
+      property="og:description"
+      content="Bespoke diamond jewellery designed around your story. Made to order, delivered in 15–25 days."
+    />
+    <meta property="og:image" content="https://kiamora.in/assets/og-image.webp" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Organisation structured data (static, site-wide) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Kiamora",
+        "url": "https://kiamora.in/",
+        "logo": "https://kiamora.in/assets/kiamora-logo.svg",
+        "slogan": "Yours by Design",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      }
+    </script>
   </head>
   <body>
     <km-root></km-root>

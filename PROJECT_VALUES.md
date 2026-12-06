@@ -14,8 +14,8 @@ Cloudflare preview URL: [TO FILL AFTER DEPLOYMENT]
 
 Angular major version: 22
 
-Production domain: [TO FILL]
-Public WhatsApp number: [TO FILL]
+Production domain: kiamora.in
+Public WhatsApp number: 918588809456
 Public enquiry email: [TO FILL]
 Instagram URL: [TO FILL]
 ```

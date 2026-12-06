@@ -1,0 +1,169 @@
+@if (design(); as d) {
+  <div class="detail">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/designs">Designs</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ d.name }}</span>
+    </nav>
+
+    <div class="detail-grid">
+      <section class="gallery" aria-label="Design gallery">
+        <div class="main-image">
+          @if (gallery()[activeImageIndex()]; as image) {
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              width="960"
+              height="1200"
+              fetchpriority="high"
+              decoding="async"
+            />
+          }
+        </div>
+        @if (gallery().length > 1) {
+          <div class="thumbs" role="group" aria-label="Gallery images">
+            @for (image of gallery(); track image.src; let i = $index) {
+              <button
+                type="button"
+                class="thumb"
+                [class.thumb--active]="i === activeImageIndex()"
+                (click)="setActiveImage(i)"
+                [attr.aria-label]="'Show image ' + (i + 1) + ' of ' + gallery().length"
+                [attr.aria-current]="i === activeImageIndex()"
+              >
+                <img [src]="image.src" [alt]="''" loading="lazy" decoding="async" />
+              </button>
+            }
+          </div>
+        }
+      </section>
+
+      <section class="info" aria-label="Design details">
+        @if (d.isFeatured) {
+          <p class="badge">Signature design</p>
+        }
+        <p class="collection-eyebrow">{{ d.productType }} · Made to order</p>
+        <h1>{{ d.name }}</h1>
+        <p class="reference">Reference {{ d.reference }} · Delivered in {{ settings.deliveryDays }}</p>
+        <p class="price-line">{{ d.priceLine }}</p>
+
+        <div class="colour-block">
+          <p class="colour-heading" id="colour-heading">Select gold colour</p>
+          <div class="colour-options" role="group" aria-labelledby="colour-heading">
+            @for (colour of d.colours; track colour.colour) {
+              <button
+                type="button"
+                class="colour-option"
+                [class.colour-option--selected]="isColourSelected(colour)"
+                (click)="selectColour(colour)"
+                [attr.aria-pressed]="isColourSelected(colour)"
+                [attr.aria-label]="colourAriaLabel(colour)"
+              >
+                <span
+                  class="swatch"
+                  [style.background]="colour.swatchHex"
+                  aria-hidden="true"
+                >
+                  @if (isColourSelected(colour)) {
+                    <span class="check" aria-hidden="true">✓</span>
+                  }
+                </span>
+                <span class="colour-label">
+                  {{ colour.label }}
+                  <em>{{ colour.isDefault ? 'Default' : 'Also available' }}</em>
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="config">
+          <p class="config-heading">Your configuration</p>
+          <dl>
+            <div class="config-row">
+              <dt>Design</dt>
+              <dd>{{ d.name }} ({{ d.reference }})</dd>
+            </div>
+            <div class="config-row">
+              <dt>Gold colour</dt>
+              <dd>{{ activeColour()?.label }}</dd>
+            </div>
+            <div class="config-row">
+              <dt>Delivery</dt>
+              <dd>{{ settings.deliveryDays }} after design approval</dd>
+            </div>
+            <div class="config-row">
+              <dt>Price</dt>
+              <dd>Final quotation after consultation</dd>
+            </div>
+          </dl>
+        </div>
+
+        <a
+          class="cta-whatsapp"
+          [href]="enquiryLink()"
+          target="_blank"
+          rel="noopener"
+          aria-label="Customise this design on WhatsApp (opens in a new tab)"
+        >
+          Customise on WhatsApp
+        </a>
+
+        <div class="description">
+          <h2>About this design</h2>
+          <p class="short">{{ d.shortDescription }}</p>
+          <p>{{ d.description }}</p>
+
+          <h3>Make it yours</h3>
+          <ul>
+            @for (line of d.customisation; track line) {
+              <li>{{ line }}</li>
+            }
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Continue exploring</h2>
+    <div class="related-grid">
+      @for (related of relatedDesigns(); track related.slug) {
+        <a class="related-card" [routerLink]="['/designs', related.slug]">
+          <img
+            [src]="related.images[0].src"
+            [alt]="related.images[0].alt"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{{ related.name }}</span>
+          <em>Price on consultation</em>
+        </a>
+      }
+    </div>
+  </section>
+
+  <div class="sticky-bar">
+    <div class="sticky-info">
+      <span class="sticky-name">{{ d.name }}</span>
+      <span class="sticky-colour">{{ activeColour()?.label }}</span>
+    </div>
+    <a
+      class="sticky-cta"
+      [href]="enquiryLink()"
+      target="_blank"
+      rel="noopener"
+      aria-label="Customise on WhatsApp (opens in a new tab)"
+    >
+      Customise on WhatsApp
+    </a>
+  </div>
+} @else {
+  <section class="missing">
+    <h1>That design is not on the site yet</h1>
+    <p>It may have been renamed or is still with our design studio.</p>
+    <a routerLink="/designs">Browse all designs</a>
+  </section>
+}

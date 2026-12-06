@@ -1,0 +1,92 @@
+<km-hero-carousel [slides]="home.slides" />
+
+<section class="manifesto" aria-labelledby="manifesto-title">
+  <h2 id="manifesto-title">{{ home.manifestoHeading }}</h2>
+  @for (line of home.manifestoLines; track line) {
+    <p>{{ line }}</p>
+  }
+  <a class="text-link" routerLink="/bespoke">Discover the Kiamora idea</a>
+</section>
+
+<section class="categories" aria-labelledby="categories-title">
+  <div class="section-head">
+    <h2 id="categories-title">{{ home.categoriesHeading }}</h2>
+    <p>{{ home.categoriesSubline }}</p>
+  </div>
+  <div class="category-grid">
+    @for (category of categories; track category.slug) {
+      <a class="category-card" [routerLink]="['/designs']" [queryParams]="{ category: category.slug }">
+        @if (category.imagePath; as image) {
+          <img [src]="image" [alt]="category.name + ' design category'" loading="lazy" decoding="async" />
+        }
+        <span class="category-name">{{ category.name }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="signature" aria-labelledby="signature-title">
+  <div class="signature-image">
+    <img
+      [src]="home.signature.imagePath"
+      [alt]="home.signature.imageAlt"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="signature-copy">
+    <p class="eyebrow">{{ home.signature.eyebrow }}</p>
+    <h2 id="signature-title">{{ home.signature.heading }}</h2>
+    <p>{{ home.signature.body }}</p>
+    <a class="solid-link" [routerLink]="home.signature.ctaUrl">{{ home.signature.ctaLabel }}</a>
+  </div>
+</section>
+
+<section class="featured" aria-labelledby="featured-title">
+  <div class="section-head section-head--row">
+    <div>
+      <h2 id="featured-title">{{ home.featuredHeading }}</h2>
+      <p>{{ home.featuredSubline }}</p>
+    </div>
+    <a class="text-link" routerLink="/designs">View all designs</a>
+  </div>
+  <div class="featured-grid">
+    @for (design of featuredDesigns(); track design.slug) {
+      <km-design-card [design]="design" />
+    }
+  </div>
+</section>
+
+<section class="assurance" aria-labelledby="assurance-title">
+  <h2 id="assurance-title">{{ home.assuranceHeading }}</h2>
+  <div class="assurance-grid">
+    @for (item of home.assuranceItems; track item.title) {
+      <div class="assurance-item">
+        <p class="assurance-title">{{ item.title }}</p>
+        <p class="assurance-detail">{{ item.detail }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="consultation" aria-labelledby="consultation-title">
+  <p class="eyebrow">{{ home.consultation.eyebrow }}</p>
+  <h2 id="consultation-title">{{ home.consultation.heading }}</h2>
+  <p class="consultation-body">{{ home.consultation.body }}</p>
+  <div class="consultation-actions">
+    <a
+      class="cta cta--whatsapp"
+      [href]="consultationWhatsApp"
+      target="_blank"
+      rel="noopener"
+      aria-label="Start a consultation on WhatsApp (opens in a new tab)"
+    >
+      {{ home.consultation.primaryCtaLabel }}
+    </a>
+    @if (home.consultation.secondaryCtaLabel && home.consultation.secondaryCtaUrl) {
+      <a class="cta cta--ghost" [routerLink]="home.consultation.secondaryCtaUrl">
+        {{ home.consultation.secondaryCtaLabel }}
+      </a>
+    }
+  </div>
+</section>

@@ -1,32 +1,121 @@
 <a class="skip-link" href="#km-main-content">Skip to main content</a>
 
 <div class="announcement" role="note">
-  <p>[CONTENT REQUIRED] Consultation and service message pending business approval.</p>
+  <p>{{ settings.announcement }}</p>
 </div>
 
 <header class="header">
   <a class="brand" routerLink="/" aria-label="Kiamora — home">
-    <span class="brand-mark" aria-hidden="true">◆</span>
-    <span class="brand-name">KIAMORA</span>
+    <svg class="brand-emblem" viewBox="0 0 64 44" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 2 39 13 32 24 25 13Z" />
+        <path d="M32 24c-6-3-11-8-12-16 6 1 10 4 12 10m0 6c6-3 11-8 12-16-6 1-10 4-12 10" />
+      </g>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">KIAMORA</span>
+      <span class="brand-tagline">{{ settings.tagline }}</span>
+    </span>
   </a>
 
   <nav class="nav" aria-label="Primary">
-    @for (item of navItems; track item) {
-      <button type="button" class="nav-item" disabled title="Arrives with the storefront milestone">
-        {{ item }}
-      </button>
+    @for (item of navItems; track item.route) {
+      <a class="nav-item" [routerLink]="item.route" routerLinkActive="nav-item--active">{{
+        item.label
+      }}</a>
     }
   </nav>
+
+  <a
+    class="header-whatsapp"
+    [href]="whatsappLink"
+    target="_blank"
+    rel="noopener"
+    aria-label="Start a WhatsApp consultation (opens in a new tab)"
+  >
+    WhatsApp us
+  </a>
+
+  <button
+    type="button"
+    class="menu-button"
+    (click)="toggleDrawer()"
+    [attr.aria-expanded]="drawerOpen()"
+    aria-controls="km-mobile-nav"
+  >
+    <span class="visually-hidden">Menu</span>
+    <span class="menu-icon" aria-hidden="true"></span>
+  </button>
 </header>
+
+@if (drawerOpen()) {
+  <div class="drawer-backdrop" (click)="closeDrawer()" aria-hidden="true"></div>
+  <nav
+    id="km-mobile-nav"
+    class="drawer"
+    aria-label="Mobile"
+    tabindex="-1"
+    (keydown)="onDrawerKeydown($event)"
+  >
+    <button type="button" class="drawer-close" (click)="closeDrawer()">
+      <span class="visually-hidden">Close menu</span>
+      <span aria-hidden="true">×</span>
+    </button>
+    <p class="drawer-brand">KIAMORA</p>
+    @for (item of navItems; track item.route) {
+      <a class="drawer-item" [routerLink]="item.route" (click)="closeDrawer()">{{ item.label }}</a>
+    }
+    <a
+      class="drawer-whatsapp"
+      [href]="whatsappLink"
+      target="_blank"
+      rel="noopener"
+      (click)="closeDrawer()"
+    >
+      Start on WhatsApp
+    </a>
+  </nav>
+}
 
 <main id="km-main-content" class="main">
   <router-outlet />
 </main>
 
 <footer class="footer">
-  <p class="footer-brand">KIAMORA</p>
-  <p class="footer-note">
-    [CONTENT REQUIRED] Footer navigation, policies and contact details arrive with the storefront
-    milestone.
-  </p>
+  <div class="footer-inner">
+    <div class="footer-brand-block">
+      <img
+        class="footer-emblem"
+        src="assets/kiamora-logo.svg"
+        alt="Kiamora — Yours by Design emblem"
+        width="172"
+        height="72"
+        loading="lazy"
+      />
+      <p class="footer-note">Bespoke jewellery, designed around your story.</p>
+    </div>
+
+    <nav class="footer-columns" aria-label="Footer">
+      <div class="footer-column">
+        <p class="footer-heading">Explore</p>
+        <a routerLink="/designs">Designs</a>
+        <a routerLink="/bespoke">Bespoke</a>
+        <a routerLink="/guide">Guide</a>
+        <a routerLink="/faq">FAQ</a>
+      </div>
+      <div class="footer-column">
+        <p class="footer-heading">Kiamora</p>
+        <a routerLink="/about">About</a>
+        <a routerLink="/contact">Contact</a>
+        <a [href]="whatsappLink" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="footer-column">
+        <p class="footer-heading">Legal</p>
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/terms">Terms</a>
+      </div>
+    </nav>
+  </div>
+
+  <p class="footer-legal">© {{ currentYear }} Kiamora · Bespoke jewellery, made to order</p>
 </footer>
