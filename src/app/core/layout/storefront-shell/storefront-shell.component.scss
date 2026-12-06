@@ -264,10 +264,22 @@
   max-width: 280px;
 }
 
-.footer-logo {
-  width: 189px;
-  height: auto;
-  display: block;
+.footer-brand-name {
+  font-family: var(--km-font-brand);
+  font-size: 26px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--km-ivory-50);
+  margin: 0 0 2px;
+}
+
+.footer-brand-tagline {
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--km-gold-300);
+  margin: 0 0 12px;
 }
 
 .footer-note {

@@ -145,7 +145,7 @@ try {
   check(`scanned ${scanned} text files for secrets`, hits.length === 0, hits.join('; '));
 
   // 9. Brand kit assets are served.
-  for (const brandFile of ['logo.svg', 'logo-on-dark.svg', 'favicon.svg', 'favicon.ico', 'icons/icon-180.png']) {
+  for (const brandFile of ['logo.svg', 'favicon.svg', 'favicon.ico', 'icons/icon-180.png']) {
     const response = await fetch(`${BASE}/${brandFile}`);
     check(`brand asset /${brandFile}`, response.ok, `status ${response.status}`);
   }
