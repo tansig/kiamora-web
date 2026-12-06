@@ -1,0 +1,787 @@
+[
+  {
+    "code": "KIA-001",
+    "name": "Two-row Solitaire Ring",
+    "slug": "two-row-solitaire-ring",
+    "category": "Rings",
+    "description": "A brilliant solitaire framed by two diamond-set rows, created for celebrations that deserve a statement.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "2.09 ct total · 60 stones",
+      "Colour / Clarity": "D / VVS1",
+      "Gold": "18K · 5.050 g"
+    },
+    "note": "",
+    "folder": "products/kia-001-two-row-solitaire-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Two-row Solitaire Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-002",
+    "name": "Teardrop Solitaire Locket",
+    "slug": "teardrop-solitaire-locket",
+    "category": "Pendants",
+    "description": "An open teardrop silhouette cradles a single diamond. A precious keepsake to mark a new beginning.",
+    "deliveredDesignSpecs": {
+      "Solitaire": "1.00 ct",
+      "Colour / Clarity": "D / VVS1",
+      "Gold": "14K · 1.73 g"
+    },
+    "note": "",
+    "folder": "products/kia-002-teardrop-solitaire-locket",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Teardrop Solitaire Locket — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-003",
+    "name": "Emerald-cut Diamond Drops",
+    "slug": "emerald-cut-diamond-drops",
+    "category": "Earrings",
+    "description": "Three emerald-cut diamonds form each slender drop, with clean geometry and graceful movement.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "6.15 ct total · 6 stones",
+      "Cut": "Emerald cut",
+      "Colour / Clarity": "D / VVS2",
+      "Gold": "14K · 3.625 g"
+    },
+    "note": "",
+    "folder": "products/kia-003-emerald-cut-diamond-drops",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Emerald-cut Diamond Drops — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-004",
+    "name": "Rose Gold Solitaire Ring",
+    "slug": "rose-gold-solitaire-ring",
+    "category": "Rings",
+    "description": "A refined rose gold setting puts the solitaire at the centre of an understated, luminous design.",
+    "deliveredDesignSpecs": {
+      "Solitaire": "3.03 ct",
+      "Colour / Clarity": "D / VVS1",
+      "Gold": "18K rose gold · 3.816 g"
+    },
+    "note": "",
+    "folder": "products/kia-004-rose-gold-solitaire-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Rose Gold Solitaire Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-005",
+    "name": "Pink Diamond Halo Ring",
+    "slug": "pink-diamond-halo-ring",
+    "category": "Coloured Diamonds",
+    "description": "A romantic pink centre is framed by a cushion-shaped halo and a delicate diamond-set band.",
+    "deliveredDesignSpecs": {
+      "Centre Diamond": "2.05 ct · pink",
+      "Accent Diamonds": "0.35 ct total · 85 stones",
+      "Gold": "14K · 2.5 g"
+    },
+    "note": "",
+    "folder": "products/kia-005-pink-diamond-halo-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Pink Diamond Halo Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-006",
+    "name": "Floral Lattice Pendant Set",
+    "slug": "floral-lattice-pendant-set",
+    "category": "Pendant Sets",
+    "description": "Delicate floral clusters meet an airy geometric outline in a coordinated pendant-and-earring set.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "1.04 ct total · 123 stones",
+      "Gold": "14K · 4.35 g",
+      "Set": "Pendant and earrings"
+    },
+    "note": "",
+    "folder": "products/kia-006-floral-lattice-pendant-set",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Floral Lattice Pendant Set — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-007",
+    "name": "Mixed-cut Statement Pendant",
+    "slug": "mixed-cut-statement-pendant",
+    "category": "Pendants",
+    "description": "Pear, round, emerald, marquise and heart shapes come together in an expressive cascade of diamonds.",
+    "deliveredDesignSpecs": {
+      "Pear Diamond": "3.15 ct",
+      "Round Diamond": "2.00 ct",
+      "Other Diamonds": "1.00-1.50 ct, as listed",
+      "Grades Listed": "D / VVS1 and D / VVS2"
+    },
+    "note": "",
+    "folder": "products/kia-007-mixed-cut-statement-pendant",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Mixed-cut Statement Pendant — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-008",
+    "name": "Classic Solitaire Studs",
+    "slug": "classic-solitaire-studs",
+    "category": "Earrings",
+    "description": "A pair of luminous solitaires in a pared-back setting, designed for effortless elegance.",
+    "deliveredDesignSpecs": {
+      "Solitaires": "3.07 ct each · 2 stones",
+      "Colour / Clarity": "D / VVS2",
+      "Gold": "18K · 3.625 g"
+    },
+    "note": "",
+    "folder": "products/kia-008-classic-solitaire-studs",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Classic Solitaire Studs — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-009",
+    "name": "Pear Halo Drop Earrings",
+    "slug": "pear-halo-drop-earrings",
+    "category": "Earrings",
+    "description": "Pear-shaped solitaires hang beneath diamond-set hoops, framed by halos for a graceful evening look.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "3.53 ct total",
+      "Pear Solitaires": "1.10 ct each · 2 stones",
+      "Centre Grading": "E / VVS2",
+      "Gold": "18K · 6.25 g"
+    },
+    "note": "",
+    "folder": "products/kia-009-pear-halo-drop-earrings",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Pear Halo Drop Earrings — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-010",
+    "name": "Pear Solitaire Necklace",
+    "slug": "pear-solitaire-necklace",
+    "category": "Necklaces",
+    "description": "A pear-shaped centre and diamond accents give this delicate necklace a quietly luxurious finish.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "3.45 ct total",
+      "Pear Solitaire": "2.58 ct",
+      "Gold": "18K · 7 g"
+    },
+    "note": "",
+    "folder": "products/kia-010-pear-solitaire-necklace",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Pear Solitaire Necklace — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-011",
+    "name": "Diamond Tennis Bracelet",
+    "slug": "diamond-tennis-bracelet",
+    "category": "Bracelets",
+    "description": "A continuous line of diamonds brings classic brilliance to the wrist, from everyday elegance to special occasions.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "11.55 ct total",
+      "Gold": "14K yellow gold · approx. 12 g",
+      "Design": "Continuous linked setting"
+    },
+    "note": "",
+    "folder": "products/kia-011-diamond-tennis-bracelet",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Diamond Tennis Bracelet — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-012",
+    "name": "Green Stone Diamond Set",
+    "slug": "green-stone-diamond-set",
+    "category": "Pendant Sets",
+    "description": "Vivid green centres contrast with radiating diamond patterns in a richly detailed celebration set.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "10.00 ct total",
+      "Gold": "18K · 28.5 g",
+      "Centre Stones": "Green colour stones",
+      "Set": "Pendant and earrings"
+    },
+    "note": "",
+    "folder": "products/kia-012-green-stone-diamond-set",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Green Stone Diamond Set — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-013",
+    "name": "Lattice Diamond Cuff",
+    "slug": "lattice-diamond-cuff",
+    "category": "Bangles",
+    "description": "An architectural lattice of gold and diamonds creates a broad cuff with a striking openwork silhouette.",
+    "deliveredDesignSpecs": {
+      "Diamonds": "14.80 ct total · 137 stones",
+      "Gold": "18K · 45 g",
+      "Cuff Width": "2 inches, as listed"
+    },
+    "note": "",
+    "folder": "products/kia-013-lattice-diamond-cuff",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Lattice Diamond Cuff — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-014",
+    "name": "Cushion Halo Pendant",
+    "slug": "cushion-halo-pendant",
+    "category": "Pendants",
+    "description": "A cushion-shaped surround frames a brilliant centre diamond, giving the pendant definition and depth.",
+    "deliveredDesignSpecs": {
+      "Centre Diamond": "2.27 ct",
+      "Gold": "18K",
+      "Setting": "Cushion-shaped halo"
+    },
+    "note": "",
+    "folder": "products/kia-014-cushion-halo-pendant",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Cushion Halo Pendant — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-015",
+    "name": "Classic Diamond Ring",
+    "slug": "classic-diamond-ring",
+    "category": "Rings",
+    "description": "A slender band and a single diamond create a simple, graceful expression of enduring style.",
+    "deliveredDesignSpecs": {
+      "Centre Diamond": "2.01 ct",
+      "Gold": "14K · 2.62 g",
+      "Finish": "Confirm preferred metal colour"
+    },
+    "note": "",
+    "folder": "products/kia-015-classic-diamond-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Classic Diamond Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-016",
+    "name": "Broad-band Diamond Ring",
+    "slug": "broad-band-diamond-ring",
+    "category": "Rings",
+    "description": "A bold band frames a single diamond in the men's ring shown in the gallery.",
+    "deliveredDesignSpecs": {
+      "Diamond Weight Listed": "2.13 ct*",
+      "Gold Weight Listed": "14K · 5.944 g*",
+      "Finish": "Confirm preferred metal colour"
+    },
+    "note": "*Diamond and gold weights are to be confirmed for the individual ring before quotation.",
+    "folder": "products/kia-016-broad-band-diamond-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Broad-band Diamond Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-017",
+    "name": "Rosé Radiance Diamond Suite",
+    "slug": "ros-radiance-diamond-suite",
+    "category": "Coloured Diamonds",
+    "description": "Coordinated blush-toned centres and white diamond accents create a romantic suite for milestone celebrations.",
+    "deliveredDesignSpecs": {
+      "Necklace Centre": "4.00 ct · pink",
+      "Earring Centres": "2.00 ct each · pink",
+      "Ring Centre": "3.00 ct · pink",
+      "Set": "Necklace, earrings and ring"
+    },
+    "note": "",
+    "folder": "products/kia-017-ros-radiance-diamond-suite",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Ring from the Rosé Radiance Diamond Suite worn on the hand",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-018",
+    "name": "Blue Pear Halo Ring",
+    "slug": "blue-pear-halo-ring",
+    "category": "Coloured Diamonds",
+    "description": "An ocean-blue pear-shaped centre brings vivid colour to a classic halo silhouette.",
+    "deliveredDesignSpecs": {
+      "Centre Diamond": "2.00 ct · blue",
+      "Cut": "Pear cut",
+      "Design": "Diamond halo and pavé band"
+    },
+    "note": "",
+    "folder": "products/kia-018-blue-pear-halo-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Blue Pear Halo Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-019",
+    "name": "Blue Pear Drop Earrings",
+    "slug": "blue-pear-drop-earrings",
+    "category": "Coloured Diamonds",
+    "description": "Blue pear-shaped diamonds hang beneath sparkling hoops, balancing a vivid centre with delicate movement.",
+    "deliveredDesignSpecs": {
+      "Blue Diamonds": "1.50 ct each · 2 stones",
+      "Cut": "Pear cut",
+      "Design": "Halo drops and pavé hoops"
+    },
+    "note": "",
+    "folder": "products/kia-019-blue-pear-drop-earrings",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Blue Pear Drop Earrings — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  },
+  {
+    "code": "KIA-020",
+    "name": "Signature Solitaire Ring",
+    "slug": "signature-solitaire-ring",
+    "category": "Rings",
+    "description": "A refined band and an open solitaire setting keep the focus on the diamond's brilliance and presence.",
+    "deliveredDesignSpecs": {
+      "Centre Diamond": "2.55 ct",
+      "Colour / Clarity": "D / VVS1",
+      "Gold": "18K"
+    },
+    "note": "",
+    "folder": "products/kia-020-signature-solitaire-ring",
+    "finishPreviews": {
+      "white-gold": [
+        "white-gold-front.webp",
+        "white-gold-alternate.webp"
+      ],
+      "rose-gold": [
+        "rose-gold-front.webp",
+        "rose-gold-alternate.webp"
+      ],
+      "yellow-gold": [
+        "yellow-gold-front.webp",
+        "yellow-gold-alternate.webp"
+      ]
+    },
+    "catalogueDetails": [
+      "catalogue-detail-1.webp",
+      "catalogue-detail-2.webp"
+    ],
+    "modelViews": [
+      {
+        "file": "model-wearing.webp",
+        "alt": "Signature Solitaire Ring — worn view from the Kiamora catalogue",
+        "type": "catalogue-visualisation"
+      }
+    ]
+  }
+]

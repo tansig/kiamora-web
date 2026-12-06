@@ -34,16 +34,28 @@ describe('StaticContentRepository', () => {
     }
   });
 
-  it('resolves designs by slug with all three gold colours', () => {
-    const design = repository.getDesignBySlug('floral-halo-ring');
+  it('resolves catalogue designs by slug with all three metal previews', () => {
+    const design = repository.getDesignBySlug('two-row-solitaire-ring');
     expect(design).toBeDefined();
-    expect(design!.reference).toBe('KM-D-001');
+    expect(design!.reference).toBe('KIA-001');
     expect(design!.colours.map((c) => c.colour)).toEqual([
       'yellow_gold',
       'white_gold',
       'rose_gold',
     ]);
     expect(design!.colours.filter((c) => c.isDefault).length).toBe(1);
+    expect(design!.colours.every((c) => (c.images?.length ?? 0) === 2)).toBe(true);
+    expect(design!.specs?.length).toBeGreaterThan(0);
+  });
+
+  it('defaults the rose gold solitaire to rose metal', () => {
+    const design = repository.getDesignBySlug('rose-gold-solitaire-ring');
+    expect(design?.colours.find((c) => c.isDefault)?.colour).toBe('rose_gold');
+  });
+
+  it('preserves catalogue qualifier notes verbatim', () => {
+    const design = repository.getDesignBySlug('broad-band-diamond-ring');
+    expect(design?.note).toContain('confirmed for the individual ring before quotation');
   });
 
   it('returns undefined for unknown slugs', () => {

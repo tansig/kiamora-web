@@ -8,12 +8,6 @@ import sharp from 'sharp';
 const root = resolve(import.meta.dirname, '..');
 
 const JOBS = [
-  // Catalogue / editorial imagery — 4:5 portrait cards at 2x.
-  { src: 'mockups/assets/signature-floral-ring.png', out: 'public/assets/designs/floral-halo-ring.webp', width: 960, height: 1200 },
-  { src: 'assets/kiamora-bracelet-hero.png', out: 'public/assets/designs/tennis-bracelet.webp', width: 960, height: 1200 },
-  { src: 'mockups/assets/hero-celebrates-you.png', out: 'public/assets/designs/celebration-portrait.webp', width: 960, height: 1200 },
-  { src: 'mockups/assets/hero-promise-moment.png', out: 'public/assets/designs/promise-hands.webp', width: 960, height: 1200 },
-  { src: 'mockups/assets/signature-collection.png', out: 'public/assets/designs/signature-collection.webp', width: 960, height: 1200 },
   // Hero slides — wide 16:10 crops.
   { src: 'mockups/assets/hero-celebrates-you.png', out: 'public/assets/heroes/celebration-wide.webp', width: 1920, height: 1200 },
   { src: 'mockups/assets/hero-promise-moment.png', out: 'public/assets/heroes/promise-wide.webp', width: 1920, height: 1200 },

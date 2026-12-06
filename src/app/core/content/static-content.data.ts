@@ -1,9 +1,13 @@
 import {
   CategoryContent,
   DesignContent,
+  designImageFallback,
+  DesignImage,
   FaqItem,
+  GoldColour,
   SiteContentSettings,
 } from './content-adapter';
+import catalogueJson from './catalogue.json';
 
 // ---------------------------------------------------------------------------
 // Launch content for kiamora.in (public static release).
@@ -18,6 +22,18 @@ import {
 // the live Supabase catalogue arrive — no UI changes are required.
 // ---------------------------------------------------------------------------
 
+
+
+// ---------------------------------------------------------------------------
+// Launch content for kiamora.in (public static release).
+//
+// Rules baked into this file:
+// - No prices anywhere: every design is "Price on consultation".
+// - No fabricated testimonials, certifications or claims — catalogue
+//   specifications are reproduced verbatim from the delivered-design book.
+// - WhatsApp number is the business-confirmed enquiry channel.
+// ---------------------------------------------------------------------------
+
 export const STATIC_SETTINGS: SiteContentSettings = {
   brandName: 'Kiamora',
   tagline: 'Yours, By Design.',
@@ -28,172 +44,146 @@ export const STATIC_SETTINGS: SiteContentSettings = {
   instagramUrl: null,
 };
 
-export const STATIC_CATEGORIES: CategoryContent[] = [
-  {
-    slug: 'rings',
-    name: 'Rings',
-    description: 'Solitaires, halos and bands designed around your story.',
-    imagePath: 'assets/designs/floral-halo-ring.webp',
-    isFeatured: true,
-    sortOrder: 10,
-  },
-  {
-    slug: 'bracelets',
-    name: 'Bracelets',
-    description: 'Everyday diamond lines and occasion pieces, made to order.',
-    imagePath: 'assets/designs/tennis-bracelet.webp',
-    isFeatured: true,
-    sortOrder: 20,
-  },
-  {
-    slug: 'earrings',
-    name: 'Earrings',
-    description: 'Studs, drops and celebration sets for every chapter.',
-    imagePath: 'assets/designs/celebration-portrait.webp',
-    isFeatured: true,
-    sortOrder: 30,
-  },
-  {
-    slug: 'necklaces',
-    name: 'Necklaces',
-    description: 'Pendants and statement pieces sketched from your idea.',
-    imagePath: 'assets/designs/signature-collection.webp',
-    isFeatured: false,
-    sortOrder: 40,
-  },
+interface CatalogueProduct {
+  code: string;
+  name: string;
+  slug: string;
+  category: string;
+  description: string;
+  deliveredDesignSpecs: Record<string, string>;
+  note: string;
+  folder: string;
+  finishPreviews: Record<string, string[]>;
+  catalogueDetails: string[];
+  modelViews: { file: string; alt: string; type: string }[];
+}
+
+const FINISHES: {
+  key: 'yellow-gold' | 'white-gold' | 'rose-gold';
+  colour: GoldColour;
+  label: string;
+  swatchHex: string;
+  isDefault: boolean;
+}[] = [
+  { key: 'yellow-gold', colour: 'yellow_gold', label: 'Yellow Gold', swatchHex: '#D6B768', isDefault: true },
+  { key: 'white-gold', colour: 'white_gold', label: 'White Gold', swatchHex: '#D8D8D3', isDefault: false },
+  { key: 'rose-gold', colour: 'rose_gold', label: 'Rose Gold', swatchHex: '#C9907D', isDefault: false },
 ];
 
-const ALL_GOLD_COLOURS = [
-  { colour: 'yellow_gold', label: 'Yellow Gold', swatchHex: '#D6B768', isDefault: true, images: null },
-  { colour: 'white_gold', label: 'White Gold', swatchHex: '#D8D8D3', isDefault: false, images: null },
-  { colour: 'rose_gold', label: 'Rose Gold', swatchHex: '#C9907D', isDefault: false, images: null },
-] as const;
-
 const STANDARD_CUSTOMISATION = [
-  'Choose your gold colour — yellow, white or rose.',
+  'Choose your metal colour — yellow, white or rose gold.',
   'Discuss centre stone characteristics with your design consultant.',
   'Personalise proportions, engraving and finish.',
   'Receive your final quotation before any commitment.',
 ];
 
-export const STATIC_DESIGNS: DesignContent[] = [
-  {
-    slug: 'floral-halo-ring',
-    reference: 'KM-D-001',
-    name: 'Floral Halo Ring',
-    categorySlugs: ['rings'],
-    productType: 'Ring',
-    shortDescription:
-      'A blooming halo of diamonds gathered around a brilliant centre stone.',
-    description:
-      'The Floral Halo Ring gathers petal-shaped clusters of diamonds around a single brilliant centre stone. The band sits low and comfortable, so the design reads as one quiet bloom from across the room. It is a starting point: your consultant will shape the centre stone, halo density and band width around your story and budget before the final quotation.',
+function slugifyCategory(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** Products whose catalogued design is shown in a specific metal by default. */
+const DEFAULT_FINISH_BY_CODE: Record<string, GoldColour> = {
+  'KIA-004': 'rose_gold',
+};
+
+function transformProduct(raw: CatalogueProduct, index: number): DesignContent {
+  const defaultFinish = DEFAULT_FINISH_BY_CODE[raw.code];
+
+  const colours = FINISHES.map((finish) => ({
+    colour: finish.colour,
+    label: finish.label,
+    swatchHex: finish.swatchHex,
+    isDefault: defaultFinish ? finish.colour === defaultFinish : finish.isDefault,
+    images: (raw.finishPreviews[finish.key] ?? []).map((file, i) => ({
+      src: `products/${raw.folder}/${file}`,
+      alt: `${raw.name} — ${finish.label}, ${i === 0 ? 'front' : 'alternate'} view`,
+    })),
+  }));
+
+  const sharedImages: DesignImage[] = [
+    ...raw.catalogueDetails.map((file, i) => ({
+      src: `products/${raw.folder}/${file}`,
+      alt: `${raw.name} — catalogue detail view ${i + 1}`,
+    })),
+    ...raw.modelViews.map((view) => ({
+      src: `products/${raw.folder}/${view.file}`,
+      alt: view.alt,
+      worn: true,
+    })),
+  ];
+
+  const description = `${raw.description} Share ${raw.code} with your consultant to make it yours — every personalisation is refined before the final quotation.`;
+
+  return {
+    slug: raw.slug,
+    reference: raw.code,
+    name: raw.name,
+    categorySlugs: [slugifyCategory(raw.category)],
+    productType: raw.category,
+    shortDescription: raw.description,
+    description,
     priceLine: 'Price on consultation',
     madeToOrder: true,
-    isFeatured: true,
-    isNewArrival: true,
-    images: [
-      {
-        src: 'assets/designs/floral-halo-ring.webp',
-        alt: 'Floral halo ring design with a brilliant centre stone surrounded by petal-shaped diamond clusters',
-      },
-      {
-        src: 'assets/designs/signature-collection.webp',
-        alt: 'Floral halo design styled alongside complementary diamond pieces from the signature collection',
-      },
-    ],
-    colours: ALL_GOLD_COLOURS.map((c) => ({ ...c })),
-    styleTags: ['halo', 'floral'],
-    occasions: ['engagement', 'milestone'],
-    customisation: STANDARD_CUSTOMISATION,
-    seoTitle: 'Floral Halo Ring — Bespoke Design | Kiamora',
-    seoDescription:
-      'A floral halo of diamonds around a brilliant centre stone, made to order in yellow, white or rose gold. Price on consultation.',
-  },
-  {
-    slug: 'promise-solitaire',
-    reference: 'KM-D-002',
-    name: 'The Promise Solitaire',
-    categorySlugs: ['rings'],
-    productType: 'Ring',
-    shortDescription:
-      'One brilliant stone, one clean band — the quietest way to say forever.',
-    description:
-      'The Promise Solitaire keeps everything unnecessary away from the centre stone. A slender, polished band lifts a single brilliant diamond so light does all the talking. Proportions are decided with your consultant: stone shape, band thickness and setting height are refined together before crafting begins.',
-    priceLine: 'Price on consultation',
-    madeToOrder: true,
-    isFeatured: true,
+    isFeatured: index < 4,
     isNewArrival: false,
-    images: [
-      {
-        src: 'assets/designs/promise-hands.webp',
-        alt: 'Solitaire ring design shown on joined hands during a consultation moment',
-      },
-    ],
-    colours: ALL_GOLD_COLOURS.map((c) => ({ ...c })),
-    styleTags: ['solitaire'],
-    occasions: ['engagement', 'promise'],
+    images: sharedImages,
+    colours,
+    styleTags: [],
+    occasions: [],
     customisation: STANDARD_CUSTOMISATION,
-    seoTitle: 'The Promise Solitaire — Bespoke Design | Kiamora',
-    seoDescription:
-      'A single brilliant diamond on a clean, polished band. Made to order in yellow, white or rose gold. Price on consultation.',
+    specs: Object.entries(raw.deliveredDesignSpecs ?? {}).map(([label, value]) => ({
+      label,
+      value,
+    })),
+    note: raw.note || undefined,
+    seoTitle: `${raw.name} — Bespoke Design | Kiamora`,
+    seoDescription: `${raw.description} Price on consultation.`,
+  };
+}
+
+// The JSON import unions all 20 product shapes; the catalogue schema is
+// validated by the vendor tooling, so a single cast keeps types simple.
+export const STATIC_DESIGNS: DesignContent[] = (
+  catalogueJson as unknown as CatalogueProduct[]
+).map(transformProduct);
+
+// Categories derived from the catalogue in first-appearance order.
+const categoryOrder = new Map<string, string>();
+for (const design of STATIC_DESIGNS) {
+  for (const slug of design.categorySlugs) {
+    if (!categoryOrder.has(slug)) {
+      categoryOrder.set(slug, design.productType);
+    }
+  }
+}
+
+export const STATIC_CATEGORIES: CategoryContent[] = [...categoryOrder.entries()].map(
+  ([slug, name], index) => {
+    const coverDesign = STATIC_DESIGNS.find((design) =>
+      design.categorySlugs.includes(slug),
+    );
+    const defaultColour = coverDesign?.colours.find((colour) => colour.isDefault);
+    const imagePath =
+      defaultColour?.images?.[0]?.src ?? coverDesign?.images[0]?.src ?? null;
+
+    return {
+      slug,
+      name,
+      description: null,
+      imagePath,
+      isFeatured: index < 4,
+      sortOrder: (index + 1) * 10,
+    };
   },
-  {
-    slug: 'diamond-tennis-bracelet',
-    reference: 'KM-D-003',
-    name: 'Diamond Tennis Bracelet',
-    categorySlugs: ['bracelets'],
-    productType: 'Bracelet',
-    shortDescription:
-      'A continuous line of matched brilliants, weighted to move with you.',
-    description:
-      'The Diamond Tennis Bracelet is a single, uninterrupted line of matched round diamonds in a secure setting, finished with a hidden clasp. Each stone is matched for size and brightness so the line reads evenly around the wrist. Length, total sparkle and setting style are finalised with your consultant.',
-    priceLine: 'Price on consultation',
-    madeToOrder: true,
-    isFeatured: true,
-    isNewArrival: false,
-    images: [
-      {
-        src: 'assets/designs/tennis-bracelet.webp',
-        alt: 'Diamond tennis bracelet design resting on warm stone',
-      },
-    ],
-    colours: ALL_GOLD_COLOURS.map((c) => ({ ...c })),
-    styleTags: ['tennis', 'everyday'],
-    occasions: ['milestone', 'everyday'],
-    customisation: STANDARD_CUSTOMISATION,
-    seoTitle: 'Diamond Tennis Bracelet — Bespoke Design | Kiamora',
-    seoDescription:
-      'A matched line of brilliant diamonds in a secure, hidden-clasp setting. Made to order in yellow, white or rose gold. Price on consultation.',
-  },
-  {
-    slug: 'celebration-jewellery-set',
-    reference: 'KM-D-004',
-    name: 'Celebration Jewellery Set',
-    categorySlugs: ['earrings', 'necklaces'],
-    productType: 'Earrings & Necklace Set',
-    shortDescription:
-      'Matching floral studs and a pendant, designed to be worn together or apart.',
-    description:
-      'The Celebration Set pairs floral diamond studs with a pendant carrying the same motif, so the two pieces read as one idea. Wear them together for occasions or let either piece stand alone. Stone sizes, motif scale and chain length are shaped with your consultant during the design consultation.',
-    priceLine: 'Price on consultation',
-    madeToOrder: true,
-    isFeatured: false,
-    isNewArrival: true,
-    images: [
-      {
-        src: 'assets/designs/celebration-portrait.webp',
-        alt: 'Floral diamond earrings and pendant design worn together for a celebration',
-      },
-    ],
-    colours: ALL_GOLD_COLOURS.map((c) => ({ ...c })),
-    styleTags: ['floral', 'sets'],
-    occasions: ['celebration', 'wedding'],
-    customisation: STANDARD_CUSTOMISATION,
-    seoTitle: 'Celebration Jewellery Set — Bespoke Design | Kiamora',
-    seoDescription:
-      'Matching floral diamond studs and pendant, designed to wear together or apart. Made to order in yellow, white or rose gold. Price on consultation.',
-  },
-];
+);
+
+export function defaultDesignImage(design: DesignContent): DesignImage {
+  return designImageFallback(design, design.colours[0])[0];
+}
+
 
 export interface HomepageContent {
   slides: {
@@ -283,8 +273,8 @@ export const STATIC_HOMEPAGE: HomepageContent = {
     body: 'Thoughtful proportions, carefully matched stones and finishes that are refined with you — never rushed.',
     ctaLabel: 'Explore the designs',
     ctaUrl: '/designs',
-    imagePath: 'assets/designs/signature-collection.webp',
-    imageAlt: 'Signature Kiamora diamond designs arranged together',
+    imagePath: 'products/kia-001-two-row-solitaire-ring/catalogue-detail-1.webp',
+    imageAlt: 'Two-row solitaire ring design shown in close catalogue detail',
   },
   featuredHeading: 'Designs our clients are asking for',
   featuredSubline: 'Every piece is made to order — price on consultation.',
