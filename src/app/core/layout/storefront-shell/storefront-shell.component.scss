@@ -50,28 +50,29 @@
 .brand {
   display: inline-flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
   min-height: var(--km-tap-target);
   text-decoration: none;
   margin-right: auto;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .brand-name {
   font-family: var(--km-font-brand);
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--km-brand-gold);
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--km-espresso-950);
 }
 
 .brand-tagline {
-  margin-top: 2px;
-  font-size: 10px;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--km-champagne-500);
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  color: var(--km-brand-ink);
 }
 
 .nav {
@@ -266,19 +267,20 @@
 
 .footer-brand-name {
   font-family: var(--km-font-brand);
-  font-size: 26px;
-  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--km-ivory-50);
-  margin: 0 0 2px;
+  color: var(--km-gold-300);
+  margin: 0 0 0.3rem;
 }
 
 .footer-brand-tagline {
-  font-size: 10px;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--km-gold-300);
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  color: rgba(251, 248, 241, 0.8);
   margin: 0 0 12px;
 }
 

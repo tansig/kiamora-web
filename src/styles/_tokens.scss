@@ -27,8 +27,12 @@
 
   // Typography
   --km-font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
-  --km-font-brand: 'Cinzel', 'Cormorant Garamond', 'Georgia', serif;
+  --km-font-brand: 'Poiret One', 'Cormorant Garamond', sans-serif;
   --km-font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  // Brand wordmark colours (user-provided logo style)
+  --km-brand-gold: #946817;
+  --km-brand-ink: #392637;
 
   // Shape
   --km-radius-storefront: 4px;
