@@ -52,8 +52,8 @@ test.describe('public release journeys', () => {
     await page.getByRole('link', { name: 'Rings', exact: true }).click();
     await expect(page).toHaveURL(/category=rings/);
 
-    // Gold-colour filter no longer exists.
-    await expect(page.getByRole('link', { name: /Rose Gold/ })).toHaveCount(0);
+    // Gold-colour filter no longer exists (the KIA-004 product name does contain it).
+    await expect(page.locator('.filter-chip', { hasText: 'Rose Gold' })).toHaveCount(0);
 
     const cards = page.locator('km-design-card');
     await expect(cards.first()).toBeVisible();
@@ -72,20 +72,31 @@ test.describe('public release journeys', () => {
     await expect(page.locator('km-design-card').first()).toBeVisible();
   });
 
-  test('design deep link renders gallery, colour selector and encoded enquiry', async ({
+  test('design deep link renders gallery, metal selector, specs and encoded enquiry', async ({
     page,
   }) => {
-    await page.goto('/designs/floral-halo-ring');
-    await expect(page.getByRole('heading', { name: 'Floral Halo Ring' })).toBeVisible();
-    await expect(page.getByText('Reference KM-D-001')).toBeVisible();
+    await page.goto('/designs/two-row-solitaire-ring');
+    await expect(page.getByRole('heading', { name: 'Two-row Solitaire Ring' })).toBeVisible();
+    await expect(page.getByText('Reference KIA-001')).toBeVisible();
+
+    // Selector labelled per the catalogue instructions.
+    await expect(page.getByText('Preview metal colour')).toBeVisible();
 
     const yellow = page.getByRole('button', { name: /Yellow Gold, selected/i });
     await expect(yellow).toBeVisible();
     await expect(yellow).toHaveAttribute('aria-pressed', 'true');
 
+    // Switching metal swaps the gallery previews.
     await page.getByRole('button', { name: 'White Gold' }).click();
     await expect(page.getByRole('button', { name: /White Gold, selected/i })).toBeVisible();
-    await expect(page.getByText('White Gold').first()).toBeVisible();
+    await expect(page.getByText('White Gold', { exact: true }).first()).toBeVisible();
+
+    // Worn view stays available regardless of the selected metal.
+    await expect(page.locator('.thumb-badge').first()).toBeVisible();
+
+    // Delivered-design specs render verbatim.
+    await expect(page.getByText('2.09 ct total · 60 stones')).toBeVisible();
+    await expect(page.getByText('D / VVS1')).toBeVisible();
 
     const cta = page.getByRole('link', { name: /customise this design on whatsapp/i });
     // Auto-retrying: the enquiry href must reflect the newly selected colour.
@@ -96,7 +107,7 @@ test.describe('public release journeys', () => {
       )
       .toContain('White Gold');
     const message = decodeURIComponent(((await cta.getAttribute('href')) ?? '').split('?text=')[1]!);
-    expect(message).toContain('KM-D-001');
+    expect(message).toContain('KIA-001');
     expect(message).toContain('White Gold');
 
     // Related designs keep the discovery loop going.

@@ -34,6 +34,13 @@ export interface DesignImage {
   alt: string;
   width?: number;
   height?: number;
+  /** True for "Worn view" catalogue visualisations (do not switch with metal). */
+  worn?: boolean;
+}
+
+export interface DesignSpec {
+  label: string;
+  value: string;
 }
 
 export interface DesignColourVariant {
@@ -63,6 +70,10 @@ export interface DesignContent {
   styleTags: string[];
   occasions: string[];
   customisation: string[];
+  /** Delivered-design specification rows, shown verbatim. */
+  specs?: DesignSpec[];
+  /** Catalogue qualifier note (e.g. weights to be confirmed). */
+  note?: string;
   careNotes?: string[];
   seoTitle: string;
   seoDescription: string;
@@ -97,20 +108,10 @@ export function designImageFallback(
   design: DesignContent,
   colour: DesignColourVariant | undefined,
 ): DesignImage[] {
-  // Storefront fallback order (DATABASE_DESIGN.md):
-  // selected variant images → shared gallery → branded placeholder.
-  if (colour?.images?.length) {
-    return colour.images;
-  }
-  if (design.images.length) {
-    return design.images;
-  }
-  return [
-    {
-      src: 'assets/design-placeholder.webp',
-      alt: `${design.name} — imagery coming soon`,
-    },
-  ];
+  // Gallery order: previews for the selected metal first, then the shared
+  // catalogue views (details + worn view) that never switch with the metal.
+  const metalPreviews = colour?.images ?? design.colours[0]?.images ?? [];
+  return [...metalPreviews, ...design.images];
 }
 
 export const GOLD_COLOUR_META: Record<GoldColour, { label: string; swatchHex: string }> = {

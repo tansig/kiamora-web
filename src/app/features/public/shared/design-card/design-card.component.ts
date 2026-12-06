@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { DesignContent } from '../../../../core/content/content-adapter';
+import { designImageFallback, DesignContent } from '../../../../core/content/content-adapter';
 
 /**
  * Catalogue card for a bespoke design. Links to the detail page; prices are
@@ -101,5 +101,11 @@ import { DesignContent } from '../../../../core/content/content-adapter';
 export class DesignCardComponent {
   readonly design = input.required<DesignContent>();
 
-  protected readonly coverImage = computed(() => this.design().images[0]);
+  /** Cover shows the default-metal front preview. */
+  protected readonly coverImage = computed(() => {
+    const design = this.design();
+    const defaultColour =
+      design.colours.find((colour) => colour.isDefault) ?? design.colours[0];
+    return designImageFallback(design, defaultColour)[0];
+  });
 }

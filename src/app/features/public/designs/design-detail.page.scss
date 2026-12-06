@@ -51,6 +51,7 @@
   }
 
   .thumb {
+    position: relative;
     width: 72px;
     height: 72px;
     padding: 2px;
@@ -65,6 +66,19 @@
       object-fit: cover;
       border-radius: 3px;
       display: block;
+    }
+
+    .thumb-badge {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      padding: 1px 5px;
+      background: rgba(36, 23, 18, 0.78);
+      color: var(--km-ivory-50);
+      border-radius: 3px;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     &.thumb--active {
@@ -189,6 +203,12 @@
       color: var(--km-ink-600);
     }
   }
+
+  .colour-disclaimer {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--km-ink-600);
+  }
 }
 
 .config {
@@ -278,6 +298,51 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+  }
+
+  .specs {
+    margin-top: 20px;
+    background: var(--km-stone-100);
+    border-radius: var(--km-radius-storefront);
+    padding: 16px 18px;
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--km-espresso-800);
+    }
+
+    dl {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+
+      dt {
+        color: var(--km-ink-600);
+      }
+
+      dd {
+        margin: 0;
+        color: var(--km-espresso-800);
+        text-align: right;
+      }
+    }
+
+    .spec-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--km-warning);
+    }
   }
 }
 

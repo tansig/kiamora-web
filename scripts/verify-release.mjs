@@ -82,7 +82,10 @@ try {
   }
 
   // 2. Design deep links serve prerendered pages (direct-route refresh behaviour).
-  const slugs = ['floral-halo-ring', 'promise-solitaire', 'diamond-tennis-bracelet', 'celebration-jewellery-set'];
+  const catalogue = JSON.parse(
+    readFileSync(resolve(root, 'src/app/core/content/catalogue.json'), 'utf8'),
+  );
+  const slugs = catalogue.map((product) => product.slug);
   for (const slug of slugs) {
     const { status, text } = await fetchText(`/designs/${slug}`);
     check(
@@ -145,6 +148,15 @@ try {
   check(`scanned ${scanned} text files for secrets`, hits.length === 0, hits.join('; '));
 
   // 9. Brand kit assets are served.
+  const productImage = await fetch(
+    `${BASE}/products/kia-001-two-row-solitaire-ring/yellow-gold-front.webp`,
+  );
+  check('product imagery served', productImage.ok, `status ${productImage.status}`);
+  const cataloguePage = await fetchText('/designs/two-row-solitaire-ring');
+  check(
+    'prerendered design page carries specs and worn view',
+    cataloguePage.text.includes('2.09 ct total') && cataloguePage.text.includes('Worn view —'),
+  );
   for (const brandFile of ['logo.svg', 'favicon.svg', 'favicon.ico', 'icons/icon-180.png']) {
     const response = await fetch(`${BASE}/${brandFile}`);
     check(`brand asset /${brandFile}`, response.ok, `status ${response.status}`);
