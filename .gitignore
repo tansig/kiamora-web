@@ -58,3 +58,6 @@ test-results/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local scratch area — never committed (temporary files, notes, exports)
+ignore/
