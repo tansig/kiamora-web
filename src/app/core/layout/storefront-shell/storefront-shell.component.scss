@@ -31,20 +31,6 @@
   border: 0;
 }
 
-.announcement {
-  background: var(--km-espresso-950);
-  color: var(--km-ivory-50);
-
-  p {
-    max-width: var(--km-content-max);
-    margin: 0 auto;
-    padding: 8px 24px;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-align: center;
-  }
-}
-
 .header {
   display: flex;
   align-items: center;
