@@ -98,18 +98,18 @@ function transformProduct(raw: CatalogueProduct, index: number): DesignContent {
     swatchHex: finish.swatchHex,
     isDefault: defaultFinish ? finish.colour === defaultFinish : finish.isDefault,
     images: (raw.finishPreviews[finish.key] ?? []).map((file, i) => ({
-      src: `products/${raw.folder}/${file}`,
+      src: `${raw.folder}/${file}`,
       alt: `${raw.name} — ${finish.label}, ${i === 0 ? 'front' : 'alternate'} view`,
     })),
   }));
 
   const sharedImages: DesignImage[] = [
     ...raw.catalogueDetails.map((file, i) => ({
-      src: `products/${raw.folder}/${file}`,
+      src: `${raw.folder}/${file}`,
       alt: `${raw.name} — catalogue detail view ${i + 1}`,
     })),
     ...raw.modelViews.map((view) => ({
-      src: `products/${raw.folder}/${view.file}`,
+      src: `${raw.folder}/${view.file}`,
       alt: view.alt,
       worn: true,
     })),

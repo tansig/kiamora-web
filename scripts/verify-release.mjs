@@ -157,6 +157,11 @@ try {
     'prerendered design page carries specs and worn view',
     cataloguePage.text.includes('2.09 ct total') && cataloguePage.text.includes('Worn view —'),
   );
+  check(
+    'prerendered design page references existing image paths',
+    cataloguePage.text.includes(`${catalogue[0].folder}/yellow-gold-front.webp`) &&
+      !cataloguePage.text.includes('products/products/'),
+  );
   for (const brandFile of ['logo.svg', 'favicon.svg', 'favicon.ico', 'icons/icon-180.png']) {
     const response = await fetch(`${BASE}/${brandFile}`);
     check(`brand asset /${brandFile}`, response.ok, `status ${response.status}`);
