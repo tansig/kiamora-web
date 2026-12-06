@@ -129,20 +129,34 @@ try {
   check('prerendered HTML contains no admin navigation', !(await fetchText('/')).text.includes('/admin/login'));
 
   // 8. Secret and branding scan across every textual output file.
+  // Official vendor brand artwork (logo.svg, logo-on-dark.svg, favicon.svg)
+  // legitimately contains the "By DT Diamonds" endorsement — user-approved
+  // 6 Dec 2026 — so those files are exempt from the DT scan only.
+  const BRAND_EXEMPT = new Set(['logo.svg', 'logo-on-dark.svg', 'favicon.svg']);
   let scanned = 0;
   const hits = [];
   for (const file of walk(browserDir)) {
     if (TEXTUAL.has(extname(file).toLowerCase())) {
       scanned += 1;
       const content = readFileSync(file, 'utf8').toLowerCase();
+      const fileName = file.split(/[\\/]/).pop() ?? '';
       for (const needle of FORBIDDEN) {
         if (content.includes(needle)) {
+          if (needle.includes('dt') && BRAND_EXEMPT.has(fileName)) {
+            continue;
+          }
           hits.push(`${needle} in ${file.replace(browserDir, '')}`);
         }
       }
     }
   }
   check(`scanned ${scanned} text files for secrets and DT branding`, hits.length === 0, hits.join('; '));
+
+  // 9. Brand kit assets are served.
+  for (const brandFile of ['logo.svg', 'logo-on-dark.svg', 'favicon.svg', 'favicon.ico', 'icons/icon-180.png']) {
+    const response = await fetch(`${BASE}/${brandFile}`);
+    check(`brand asset /${brandFile}`, response.ok, `status ${response.status}`);
+  }
 
   // 9. og:image exists.
   const og = await fetch(`${BASE}/assets/og-image.webp`);

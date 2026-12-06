@@ -1,0 +1,69 @@
+{
+  "brand": "Kiamora",
+  "endorsement": "By DT Diamonds",
+  "tagline": "Yours, By Design.",
+  "version": "2.0",
+  "date": "2026-10-03",
+  "emblem": "Round brilliant diamond with four prongs; never replace with a solid rhombus",
+  "palette": {
+    "emerald": {
+      "hex": "#123D32",
+      "rgb": [
+        18,
+        61,
+        50
+      ],
+      "cmyk_percent_approximate": [
+        70,
+        0,
+        18,
+        76
+      ]
+    },
+    "gold": {
+      "hex": "#C6A66B",
+      "rgb": [
+        198,
+        166,
+        107
+      ],
+      "cmyk_percent_approximate": [
+        0,
+        16,
+        46,
+        22
+      ]
+    },
+    "ivory": {
+      "hex": "#F7F3EA",
+      "rgb": [
+        247,
+        243,
+        234
+      ],
+      "cmyk_percent_approximate": [
+        0,
+        2,
+        5,
+        3
+      ]
+    },
+    "charcoal": {
+      "hex": "#252525",
+      "rgb": [
+        37,
+        37,
+        37
+      ],
+      "cmyk_percent_approximate": [
+        0,
+        0,
+        0,
+        85
+      ]
+    }
+  },
+  "foil_spot_name": "KIAMORA_GOLD_FOIL",
+  "master_artwork": "outlined SVG vector redraw with restored round faceted diamond",
+  "mockups": "visual references only"
+}

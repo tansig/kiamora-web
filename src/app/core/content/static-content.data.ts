@@ -21,7 +21,7 @@ import {
 
 export const STATIC_SETTINGS: SiteContentSettings = {
   brandName: 'Kiamora',
-  tagline: 'Yours by Design',
+  tagline: 'Yours, By Design.',
   announcement: 'Bespoke designs, made to order — delivered in 15–25 days',
   whatsappNumber: '918588809456',
   whatsappDefaultMessage:

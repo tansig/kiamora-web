@@ -64,37 +64,19 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-height: var(--km-tap-target);
   text-decoration: none;
-  color: var(--km-espresso-950);
   margin-right: auto;
 }
 
-.brand-emblem {
-  width: 40px;
-  height: 28px;
-  color: var(--km-champagne-500);
-}
+.brand-logo {
+  height: 48px;
+  width: auto;
+  display: block;
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.brand-name {
-  font-family: var(--km-font-display);
-  font-size: 22px;
-  letter-spacing: 0.26em;
-  color: var(--km-espresso-950);
-}
-
-.brand-tagline {
-  font-size: 9px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--km-champagne-500);
+  @media (max-width: 599px) {
+    height: 40px;
+  }
 }
 
 .nav {
@@ -287,12 +269,10 @@
   max-width: 280px;
 }
 
-.footer-emblem {
-  width: 172px;
+.footer-logo {
+  width: 189px;
   height: auto;
-
-  // The lockup is drawn in dark strokes; invert on the espresso footer.
-  filter: invert(0.92) sepia(0.12);
+  display: block;
 }
 
 .footer-note {

@@ -6,16 +6,14 @@
 
 <header class="header">
   <a class="brand" routerLink="/" aria-label="Kiamora — home">
-    <svg class="brand-emblem" viewBox="0 0 64 44" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M32 2 39 13 32 24 25 13Z" />
-        <path d="M32 24c-6-3-11-8-12-16 6 1 10 4 12 10m0 6c6-3 11-8 12-16-6 1-10 4-12 10" />
-      </g>
-    </svg>
-    <span class="brand-text">
-      <span class="brand-name">KIAMORA</span>
-      <span class="brand-tagline">{{ settings.tagline }}</span>
-    </span>
+    <img
+      class="brand-logo"
+      src="logo.svg"
+      alt="Kiamora — {{ settings.tagline }}"
+      width="196"
+      height="62"
+      fetchpriority="high"
+    />
   </a>
 
   <nav class="nav" aria-label="Primary">
@@ -85,11 +83,11 @@
   <div class="footer-inner">
     <div class="footer-brand-block">
       <img
-        class="footer-emblem"
-        src="assets/kiamora-logo.svg"
-        alt="Kiamora — Yours by Design emblem"
-        width="172"
-        height="72"
+        class="footer-logo"
+        src="logo-on-dark.svg"
+        alt="Kiamora — {{ settings.tagline }}"
+        width="189"
+        height="60"
         loading="lazy"
       />
       <p class="footer-note">Bespoke jewellery, designed around your story.</p>
