@@ -292,6 +292,7 @@ export const STATIC_HOMEPAGE: HomepageContent = {
   assuranceItems: [
     { title: 'Made to order', detail: 'Every piece starts from your consultation, not a shelf.' },
     { title: 'Price on consultation', detail: 'Your final quotation reflects the design you choose.' },
+    { title: 'Delivered in 15–25 days', detail: 'From approval to your doorstep, with care.' },
     { title: 'Personal consultation', detail: 'One-to-one guidance over WhatsApp, start to finish.' },
   ],
   consultation: {

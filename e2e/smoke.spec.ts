@@ -30,7 +30,7 @@ test.describe('public release journeys', () => {
 
     await expect(page.getByRole('link', { name: 'View all designs' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /the kiamora assurance/i })).toBeVisible();
-    await expect(page.getByText('Made to order').first()).toBeVisible();
+    await expect(page.getByText('Delivered in 15–25 days').first()).toBeVisible();
   });
 
   test('homepage WhatsApp CTAs target the business number', async ({ page }) => {
